@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perencana Muda Sleman – Misi Sanitasi 2030</title>
+<meta name="theme-color" content="#12503b">
+<style>
+:root{
+  --bg:#f3efe4; --card:#fffdf7; --ink:#1f2a24; --muted:#5f6b63; --line:#ddd5c2;
+  --green:#12503b; --green2:#1d7a57; --leaf:#8cc63f; --sun:#f2b632; --clay:#c8553d; --sky:#2d7dd2;
+  --ok:#1d7a57; --okbg:#e3f3ea; --bad:#b4372a; --badbg:#fbe6e2; --half:#a86b00; --halfbg:#fdf1d8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45}
+body{min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+header.bar{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:10px 14px calc(10px);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:15px;letter-spacing:.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.pill.warn{background:var(--clay)}
+.prog{height:5px;background:rgba(255,255,255,.18);border-radius:3px;margin:8px auto 0;max-width:560px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+h1{font-size:26px;line-height:1.15;margin:18px 0 6px;color:var(--green)}
+h2{font-size:20px;margin:16px 0 6px;color:var(--green)}
+h3{font-size:16px;margin:12px 0 6px}
+p{margin:6px 0 10px}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green2);background:var(--okbg);border-radius:6px;padding:2px 8px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:700;background:var(--green);color:#fff;cursor:pointer;margin-top:10px}
+.btn:active{transform:translateY(1px)}
+.btn.sec{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn.small{display:inline-block;width:auto;padding:8px 12px;font-size:14px;margin:0}
+.btn:disabled{opacity:.45}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15px;cursor:pointer;color:var(--ink);font-weight:600}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.opt.pick{border-color:var(--green)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.halfc{border-color:var(--half);background:var(--halfbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.grid5 .opt{text-align:center;font-size:20px;padding:14px 0}
+.clues{list-style:none;padding:0;margin:8px 0 0}
+.clues li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.clues li:first-child{border-top:0}
+.clues b{min-width:0}
+.ico{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:grid;place-items:center;font-size:16px;background:#f1ece0}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid #b6e0c8}
+.fb.bad{background:var(--badbg);border:1px solid #f1c0b8}
+.fb.half{background:var(--halfbg);border:1px solid #f0d9a2}
+.fb h4{margin:0 0 4px;font-size:16px}
+.path{font-size:13.5px;color:#33423a;background:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;border:1px solid var(--line)}
+.zonehead{display:flex;align-items:center;gap:12px}
+.zonehead .badge{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:0 0 46px}
+.zonehead h2{margin:0}
+.zonehead .sub{font-size:13px;color:var(--muted)}
+.help{display:flex;justify-content:flex-end;margin-top:6px}
+.helpbox{background:#eef4fb;border:1px solid #c9dcf1;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
+.helpbox ol,.helpbox ul{margin:4px 0 0 18px;padding:0}
+.scale{display:inline-block;background:var(--sun);color:#3b2a00;font-weight:800;border-radius:8px;padding:2px 8px;font-size:13px}
+.map{width:100%;height:auto;display:block;border-radius:14px;background:#e9e2cf}
+.sortitem{font-size:22px;font-weight:800;text-align:center;padding:26px 10px;border-radius:14px;background:#fff;border:2px dashed var(--line);margin:10px 0;min-height:96px;display:grid;place-items:center}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sortbtns .opt{text-align:center;padding:16px 8px}
+.flash{animation:fl .35s}
+@keyframes fl{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.bigscore{font-size:56px;font-weight:900;color:var(--green);text-align:center;line-height:1;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.title{text-align:center;font-weight:800;font-size:20px;color:var(--clay);margin:6px 0 4px}
+table.br{width:100%;border-collapse:collapse;font-size:15px}
+table.br td{padding:7px 4px;border-top:1px solid var(--line)}
+table.br td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.event{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.event:first-child{border-top:0}
+input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);font-size:16px;background:#fff;margin-top:6px}
+input[type=text]:focus{outline:none;border-color:var(--green2)}
+label{font-weight:700;font-size:14px;display:block;margin-top:12px}
+.err{color:var(--bad);font-size:14px;margin-top:6px;min-height:18px}
+.hero{background:linear-gradient(160deg,#12503b 0%,#1d7a57 60%,#8cc63f 140%);color:#fff;border-radius:18px;padding:18px 16px;margin-top:16px;position:relative;overflow:hidden}
+.hero h1{color:#fff;margin:6px 0}
+.hero p{color:#e8f5ee}
+.hero .mt{position:absolute;right:-20px;bottom:-30px;opacity:.18;font-size:150px;line-height:1}
+.rules{margin:6px 0 0 18px;padding:0}
+.rules li{margin:4px 0}
+.center{text-align:center}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:2px;background:#fff;border:1px dashed var(--green2);border-radius:8px;padding:4px 10px}
+</style>
+</head>
+<body>
+<header class="bar" id="bar" style="display:none">
+  <div class="in">
+    <div class="brand" id="barTitle">Perencana Muda Sleman</div>
+    <div class="pill" id="pScore">0</div>
+    <div class="pill" id="pTime">20:00</div>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script>
+"use strict";
+/* ================== KONFIGURASI ================== */
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeKd22GpANFuC1pxlVG4BhRAarIeKdw30_HoXqTJFFgNmrmUw/formResponse";
+const F = { nama:"entry.716980926", nim:"entry.1646092827", skor:"entry.1814211630", rinci:"entry.143526046", durasi:"entry.707652156", kode:"entry.1289936122" };
+const TOTAL_SEC = 20*60;
+const HELP_COST = 20;
+const KEY = "pms_sleman_v1";
+const KAB_AVG = 20; // ilustratif: rata-rata kepadatan Kab. Sleman ± 20 orang/ha
+const BIAYA_PER_TON = 914379; // Permendagri 7/2021, contoh kota metropolitan (investasi + OP)
+
+/* ================== UTIL ================== */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19;}return h>>>0;}
+function rngFrom(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let R = Math.random;
+const ri = (a,b)=>a+Math.floor(R()*(b-a+1));
+const pick = arr => arr[Math.floor(R()*arr.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const fmt = n => n.toLocaleString("id-ID");
+function rupiahM(n){ // ke miliar
+  return "Rp" + (n/1e9).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2}) + " miliar";
+}
+function rupiahJ(n){return "Rp" + (n/1e6).toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:1}) + " juta";}
+
+/* ================== STATE ================== */
+let S = null;
+function save(){ try{localStorage.setItem(KEY, JSON.stringify(S));}catch(e){} }
+function load(){ try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null;}catch(e){return null;} }
+
+/* ================== DATA SISTEM (diagram alir P8) ================== */
+const SYS = {
+  CLTS:{nama:"Sistem setempat – CLTS/STOPS/MCK+", short:"Setempat (CLTS–STOPS–MCK+)"},
+  RT:{nama:"Sistem setempat rumah tangga", short:"Setempat rumah tangga"},
+  RTK:{nama:"Sistem setempat rumah tangga atau komunal", short:"Setempat rumah tangga/komunal"},
+  TM:{nama:"Sistem terpusat jangka menengah", short:"Terpusat jangka menengah"},
+  TP:{nama:"Sistem terpusat jangka panjang", short:"Terpusat jangka panjang"}
+};
+function flowchart(z){
+  const p=[]; // jejak keputusan
+  if(z.dens<=25){p.push(`Kepadatan ${z.dens} ≤ 25 orang/ha`);return{sys:"CLTS",path:p};}
+  p.push(`Kepadatan ${z.dens} > 25`);
+  if(!z.soilOk){p.push("kondisi tanah tidak sesuai (air tanah tinggi)");return{sys:"TP",path:p};}
+  p.push("tanah sesuai");
+  if(z.cbd){p.push("kawasan CBD");
+    if(z.cbdNow){p.push("CBD sudah ada saat ini");return{sys:"TM",path:p};}
+    p.push("CBD baru rencana (belum saat ini)");return{sys:"TP",path:p};}
+  p.push("bukan CBD");
+  if(z.dens<=100){p.push("≤ 100 orang/ha");return{sys:"RT",path:p};}
+  p.push("> 100");
+  if(z.dens>250){p.push("> 250 orang/ha");return{sys:"TM",path:p};}
+  p.push("≤ 250");
+  if(z.dens>175){p.push("> 175");p.push("tanah sesuai");return{sys:"RTK",path:p};}
+  p.push("≤ 175");
+  if(z.strata>=2){p.push(`risiko kesehatan sedang–tinggi (strata ${z.strata})`);return{sys:"RTK",path:p};}
+  p.push(`risiko kesehatan rendah (strata ${z.strata})`);return{sys:"RT",path:p};
+}
+
+/* ================== GENERATOR ZONA ================== */
+function genZones(){
+  const zs=[];
+  // 1. Pakem
+  { const low = R()<0.6;
+    const z={id:"pakem",nama:"Pakem",sub:"Perdesaan lereng Merapi, daerah resapan air",emoji:"⛰️",col:"#dfeccb",
+      dens: low?ri(12,18):ri(35,90), soilOk:true, cbd:false, cbdNow:false,
+      river: R()<0.5, riverName:"sungai kecil di lereng Merapi",
+      poorPct: ri(8,16), floodH: ri(5,15), floodT: ri(1,2)/2 };
+    zs.push(z); }
+  // 2. Condongcatur
+  { const hi = R()<0.35;
+    const z={id:"condong",nama:"Condongcatur",sub:"Permukiman padat sekitar Ring Road Utara & kampus",emoji:"🏘️",col:"#f7e3c4",
+      dens: hi?ri(180,240):ri(110,170), soilOk:true, cbd:false, cbdNow:false,
+      river: R()<0.5, riverName:"selokan/sungai kecil antarkampung",
+      poorPct: ri(5,15), floodH: R()<0.4?ri(35,55):ri(10,25), floodT: 0 };
+    z.floodT = z.floodH>30 ? pick([2.5,3,4]) : pick([0.5,1,1.5]);
+    zs.push(z); }
+  // 3. Caturtunggal
+  { const z={id:"catur",nama:"Caturtunggal",sub:"Koridor perdagangan & jasa Jl. Kaliurang–Gejayan, banyak kos",emoji:"🏙️",col:"#f3d2c8",
+      dens: ri(150,300), soilOk:true, cbd:true, cbdNow: R()<0.55,
+      river: R()<0.4, riverName:"Kali Gajah Wong di sisi timur",
+      poorPct: ri(4,10), floodH: ri(15,40), floodT: 0 };
+    z.floodT = z.floodH>30 ? pick([1,1.5,3]) : pick([0.5,1]);
+    zs.push(z); }
+  // 4. Bantaran
+  { const z={id:"bantaran",nama:"Bantaran Gajah Wong",sub:"Kampung padat di tepi sungai, muka air tanah dangkal",emoji:"🌊",col:"#cfe3f3",
+      dens: ri(120,260), soilOk:false, cbd:false, cbdNow:false,
+      river: true, riverName:"Kali Gajah Wong",
+      poorPct: ri(12,24), floodH: ri(25,70), floodT: 0 };
+    z.floodT = z.floodH>30 ? pick([2.5,3,5]) : pick([1,2]);
+    zs.push(z); }
+  zs.forEach(z=>{
+    z.poorAvg = 11; // ilustratif
+    if(z.poorPct===z.poorAvg) z.poorPct += (R()<0.5?-2:2);
+    z.c = { padat: z.dens>KAB_AVG, miskin: z.poorPct>z.poorAvg, sungai: z.river, banjir: (z.floodH>30 && z.floodT>2) };
+    z.strata = Object.values(z.c).filter(Boolean).length;
+    const f=flowchart(z); z.sys=f.sys; z.path=f.path;
+  });
+  return zs;
+}
+
+/* ================== BANK SOAL BABAK 2 (lembar teknologi P9) ================== */
+// tingkat aplikasi (RT, Lingkungan, Kota) dari Buku Referensi Opsi Sistem & Teknologi Sanitasi
+const TECH = {
+  mck:{n:"MCK Umum",a:"RT o · Lingkungan ++ · Kota o"},
+  ts:{n:"Tangki Septik",a:"RT ++ · Lingkungan + · Kota o"},
+  bf:{n:"Filter Anaerobik (Biofilter)",a:"RT ++ · Lingkungan + · Kota o"},
+  abr:{n:"Anaerobic Baffled Reactor (ABR)",a:"RT o · Lingkungan ++ · Kota o"},
+  truk:{n:"Truk Penyedot Tinja",a:"RT ++ · Lingkungan ++ · Kota ++"},
+  bio:{n:"Reaktor Biogas Anaerobik",a:"RT + · Lingkungan ++ · Kota o"},
+  sb:{n:"Saluran Limbah Bebas Zat Padat (small-bore)",a:"RT o · Lingkungan ++ · Kota +"},
+  kon:{n:"Saluran Limbah Kondominial",a:"RT o · Lingkungan ++ · Kota +"},
+  konv:{n:"Saluran Limbah Konvensional",a:"RT o · Lingkungan + · Kota ++"},
+  imh:{n:"Tangki Imhoff",a:"RT o · Lingkungan ++ · Kota +"},
+  ks:{n:"Kolam Stabilisasi",a:"RT o · Lingkungan o · Kota ++"},
+  uasb:{n:"UASB",a:"RT o · Lingkungan ++ · Kota ++"},
+  la:{n:"Lumpur Aktif (Activated Sludge)",a:"RT o · Lingkungan + · Kota ++"},
+  cubluk:{n:"Cubluk / lubang tanah",a:"bukan teknologi aman (EHRA: berisiko)"},
+  sungai:{n:"Dibuang langsung ke sungai",a:"praktik berisiko (EHRA)"}
+};
+// opsi: [kodeTeknologi, nilai(1 penuh, .5 sebagian, 0 salah), alasan]
+function b2Questions(z){
+  const S2 = z.sys;
+  if(S2==="CLTS") return {scale:"Lingkungan (komunal, kepadatan rendah)", qs:[
+    {q:"Sarana sanitasi bersama untuk warga yang belum punya jamban:", o:[
+      ["mck",1,"MCK umum: aplikasi Lingkungan ++, melayani 20–200 rumah tangga, dikelola masyarakat – sesuai pendekatan CLTS/STOPS/MCK+."],
+      ["ts",.5,"Tangki septik ideal di skala rumah tangga (++), hanya + di skala lingkungan."],
+      ["ks",0,"Kolam stabilisasi: aplikasi Kota ++, butuh lahan luas – berlebihan untuk kawasan berkepadatan rendah."],
+      ["la",0,"Lumpur aktif: skala Kota ++, mahal dan butuh energi/operator terlatih."]]},
+    {q:"Penanganan lumpur tinja dari MCK dan tangki warga:", o:[
+      ["truk",1,"Truk penyedot tinja: aplikasi ++ di semua skala – cara realistis menguras lumpur di kawasan berkepadatan rendah."],
+      ["konv",0,"Saluran konvensional: aplikasi Kota ++, tidak efisien untuk permukiman yang jarang."],
+      ["kon",.5,"Kondominial cocok di skala lingkungan, tetapi jaringan pipa mahal untuk rumah yang berjauhan."],
+      ["sungai",0,"Membuang ke sungai adalah praktik berisiko dalam penilaian EHRA."]]}
+  ]};
+  if(S2==="RT") return {scale:"Rumah tangga", qs:[
+    {q:"Penampungan dan pengolahan air limbah di tiap rumah:", o:[
+      ["ts",1,"Tangki septik: aplikasi Rumah Tangga ++, pengelola individual ++."],
+      ["abr",0,"ABR: aplikasi Rumah Tangga o – dirancang untuk skala lingkungan."],
+      ["ks",0,"Kolam stabilisasi: hanya Kota ++."],
+      ["cubluk",0,"Cubluk/lubang tanah dinilai berisiko dalam EHRA, apalagi dekat sumur."]]},
+    {q:"Pengosongan lumpur tangki secara berkala:", o:[
+      ["truk",1,"Truk penyedot tinja: Rumah Tangga ++."],
+      ["sb",0,"Small-bore: Rumah Tangga o – ini jaringan pipa skala lingkungan."],
+      ["konv",0,"Saluran konvensional: Rumah Tangga o, skala Kota."],
+      ["sungai",0,"Membuang lumpur ke sungai/selokan adalah praktik berisiko dalam EHRA."]]}
+  ]};
+  if(S2==="RTK") return {scale:"Lingkungan (IPAL komunal)", qs:[
+    {q:"Jaringan untuk menyalurkan air limbah rumah ke IPAL komunal:", o:[
+      ["sb",1,"Small-bore: aplikasi Lingkungan ++, menyalurkan efluen yang sudah bebas padatan."],
+      ["kon",1,"Kondominial: aplikasi Lingkungan ++, pipa kecil dan dangkal."],
+      ["konv",.5,"Saluran konvensional hanya + di skala lingkungan; ++ di skala kota."],
+      ["truk",0,"Truk tinja menguras lumpur, bukan jaringan penyalur air limbah harian."]]},
+    {q:"Unit pengolahan di IPAL komunal:", o: shuffle([
+      ["abr",1,"ABR: aplikasi Lingkungan ++, tangki septik yang lebih maju dengan sekat-sekat."],
+      ["imh",1,"Tangki Imhoff: aplikasi Lingkungan ++."],
+      ["bio",1,"Reaktor biogas: aplikasi Lingkungan ++, menghasilkan biogas."]]).slice(0,1).concat([
+      ["ks",0,"Kolam stabilisasi: Lingkungan o – butuh lahan luas, untuk skala kota."],
+      ["la",.5,"Lumpur aktif hanya + di skala lingkungan; mahal dan butuh energi."],
+      ["ts",.5,"Tangki septik hanya + di skala lingkungan; ideal untuk rumah tangga."]])}
+  ]};
+  // TM / TP
+  return {scale:"Kota (sistem terpusat)", qs:[
+    {q:"Jaringan perpipaan air limbah untuk sistem terpusat:", o:[
+      ["konv",1,"Saluran konvensional: aplikasi Kota ++, mengalirkan air limbah ke pengolahan terpusat."],
+      ["sb",.5,"Small-bore hanya + di skala kota; ++ di skala lingkungan."],
+      ["kon",.5,"Kondominial hanya + di skala kota."],
+      ["truk",0,"Truk tinja untuk sistem setempat, bukan jaringan sistem terpusat."]]},
+    {q:"Teknologi pengolahan akhir di IPAL terpusat:", o: shuffle([
+      ["ks",1,"Kolam stabilisasi: aplikasi Kota ++ (butuh lahan luas)."],
+      ["uasb",1,"UASB: aplikasi Kota ++."],
+      ["la",1,"Lumpur aktif: aplikasi Kota ++, efluen berkualitas baik."]]).slice(0,1).concat([
+      ["abr",0,"ABR: Kota o – skala lingkungan."],
+      ["ts",0,"Tangki septik: Kota o – skala rumah tangga."],
+      ["bf",0,"Filter anaerobik: Kota o – skala rumah tangga."]])}
+  ]};
+}
+
+/* ================== BABAK 3 (P12) ================== */
+const SAMPAH = [
+  ["Sisa nasi & sayur","org"],["Kulit pisang","org"],["Daun kering","org"],["Ampas kopi","org"],
+  ["Botol plastik minuman","du"],["Kardus bekas","du"],["Kaleng minuman","du"],["Koran bekas","du"],["Botol kaca sirup","du"],
+  ["Baterai bekas","b3"],["Lampu neon bekas","b3"],["Kaleng obat nyamuk semprot","b3"],["Obat kedaluwarsa","b3"],
+  ["Popok sekali pakai","res"],["Tisu bekas","res"],["Puntung rokok","res"]
+];
+const KAT = {org:"Organik → kompos",du:"Anorganik → daur ulang",b3:"B3 (berbahaya)",res:"Residu → TPA"};
+const TRUK = {
+  biasa:{n:"Truk Biasa",pc:"+ murah, perawatan mudah · − kurang sehat, butuh banyak tenaga"},
+  dump:{n:"Dump Truck",pc:"+ bongkar muat tanpa banyak tenaga, efisien · − perawatan sulit, mudah berkarat"},
+  arm:{n:"Armroll Truck",pc:"+ praktis & cepat, bersih, penempatan kontainer fleksibel · − mahal, perlu lokasi kontainer"},
+  comp:{n:"Compactor Truck",pc:"+ volume terangkut lebih banyak, bersih · − investasi mahal, lama untuk door to door"},
+  sweep:{n:"Street Sweeper",pc:"+ cepat, sesuai jalan protokol · − investasi & perawatan mahal"}
+};
+const RUTE = [
+  {q:"Ruas Ring Road Utara (depan kampus-kampus) harus bersih dari sampah jalan setiap pagi dengan cepat.",a:"sweep"},
+  {q:"Pasar Condongcatur menghasilkan sampah banyak; ada lahan untuk menaruh kontainer yang diangkat-ganti.",a:"arm"},
+  {q:"Depo sampah di Caturtunggal: volume besar, ingin muatan sebanyak mungkin per rit ke TPST.",a:"comp"},
+  {q:"Kalurahan di Pakem: anggaran sangat terbatas, bengkel yang ada hanya bengkel umum.",a:"biasa"},
+  {q:"Petugas di lokasi pembuangan sedikit; muatan harus dibongkar cepat tanpa banyak tenaga.",a:"dump"}
+];
+
+/* ================== ALUR LANGKAH ================== */
+function buildSteps(zs){
+  const st=[];
+  st.push({t:"intro",b:1});
+  zs.forEach((z,i)=>{st.push({t:"strata",z:i});st.push({t:"sys",z:i});});
+  st.push({t:"intro",b:2});
+  zs.forEach((z,i)=>{st.push({t:"tech",z:i,q:0});st.push({t:"tech",z:i,q:1});});
+  st.push({t:"intro",b:3});
+  st.push({t:"sort"});
+  shuffle(RUTE.map((_,i)=>i)).slice(0,3).forEach(r=>st.push({t:"fleet",r}));
+  st.push({t:"tpa",q:0});st.push({t:"tpa",q:1});
+  st.push({t:"cost"});
+  st.push({t:"end"});
+  return st;
+}
+
+/* ================== RENDER UMUM ================== */
+let tick=null;
+function elapsed(){return Math.floor((Date.now()-S.start)/1000);}
+function remaining(){return Math.max(0,TOTAL_SEC-elapsed());}
+function totalScore(){
+  let s=0; for(const k in S.ans){s+=S.ans[k].pts||0;} s-=S.helps*HELP_COST; return Math.max(0,s);
+}
+function updBar(){
+  $("#bar").style.display="block";
+  const r=remaining(), m=Math.floor(r/60), s=r%60;
+  const t=$("#pTime"); t.textContent=`⏱ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  t.classList.toggle("warn", r<=120);
+  $("#pScore").textContent=`★ ${fmt(totalScore())}`;
+  const n=S.steps.length; $("#progBar").style.width=(100*S.i/(n-1))+"%";
+}
+function startTimer(){
+  clearInterval(tick);
+  tick=setInterval(()=>{ if(!S||S.done) return clearInterval(tick); updBar(); if(remaining()<=0){ clearInterval(tick); finish(true);} },1000);
+}
+function scrollTop(){window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});}
+
+function render(){
+  if(!S) return renderStart();
+  if(S.done) return renderEnd();
+  updBar();
+  const step=S.steps[S.i];
+  scrollTop();
+  ({intro:rIntro,strata:rStrata,sys:rSys,tech:rTech,sort:rSort,fleet:rFleet,tpa:rTpa,cost:rCost,end:()=>finish(false)})[step.t](step);
+}
+function next(){ S.i++; save(); render(); }
+function zoneHead(z){
+  return `<div class="zonehead"><div class="badge" style="background:${z.col}">${z.emoji}</div><div><h2>${esc(z.nama)}</h2><div class="sub">${esc(z.sub)}</div></div></div>`;
+}
+function helpBtn(key, html){
+  const used = S.helpUsed[key];
+  return `<div class="help"><button class="btn sec small" id="hb" ${used?"disabled":""}>💡 Konsultasi ahli (−${HELP_COST})</button></div><div id="hbox">${used?`<div class="helpbox">${html}</div>`:""}</div>`;
+}
+function bindHelp(key, html){
+  const b=$("#hb"); if(!b) return;
+  b.onclick=()=>{ if(S.helpUsed[key]||S.ans[S.i]) return; S.helpUsed[key]=1; S.helps++; save(); b.disabled=true; $("#hbox").innerHTML=`<div class="helpbox">${html}</div>`; updBar(); };
+}
+// pilihan ganda generik
+function mcq(opts, onPick, already){
+  // opts: [{label, sub, val}] ; already: index terpilih bila sudah dijawab
+  const box=document.createElement("div"); box.className="opts";
+  opts.forEach((o,idx)=>{
+    const b=document.createElement("button"); b.className="opt"; b.innerHTML=esc(o.label)+(o.sub?`<small>${esc(o.sub)}</small>`:"");
+    b.onclick=()=>{ if(S.ans[S.i]) return; onPick(idx, box); };
+    box.appendChild(b);
+  });
+  return box;
+}
+function markOpts(box, chosen, grades){ // grades: array 1/.5/0
+  [...box.children].forEach((b,i)=>{ b.disabled=true;
+    if(grades[i]===1) b.classList.add("right"); else if(grades[i]===.5 && i===chosen) b.classList.add("halfc");
+    if(i===chosen && grades[i]===0) b.classList.add("wrong"); });
+}
+function fbHtml(kind, title, body){
+  return `<div class="fb ${kind}"><h4>${title}</h4>${body}</div>`;
+}
+function nextBtn(label){ return `<button class="btn" id="nx">${label||"Lanjut →"}</button>`; }
+function bindNext(){ const b=$("#nx"); if(b) b.onclick=next; }
+
+/* ================== LAYAR AWAL ================== */
+function renderStart(){
+  $("#bar").style.display="none";
+  const prev = load();
+  if(prev && prev.done){ S=prev; return renderEnd(); }
+  if(prev && !prev.done && prev.start){ S=prev; R=rngFrom(S.seed+7); startTimer(); return render(); }
+  app.innerHTML = `
+  <div class="hero"><div class="mt">🏞️</div>
+    <span class="tag" style="background:rgba(255,255,255,.18);color:#fff">Misi Sanitasi 2030</span>
+    <h1>Perencana Muda Sleman</h1>
+    <p>Kamu baru bergabung di tim perencana Kabupaten Sleman. Tugasmu: menurunkan risiko kesehatan lingkungan di empat kawasan nyata – dari lereng Merapi sampai bantaran Gajah Wong.</p>
+  </div>
+  <div class="card">
+    <h3>Aturan main</h3>
+    <ul class="rules">
+      <li><b>3 babak</b>: Petakan Risiko → Rakit Rantai Sanitasi → Krisis Sampah.</li>
+      <li>Waktu total <b>20 menit</b>. Saat waktu habis, permainan berakhir otomatis.</li>
+      <li>Setiap jawaban <b>langsung terkunci</b>. Bonus waktu (maks. 200) dihitung dari sisa waktu dikali ketepatan jawabanmu. Tombol 💡 memberi petunjuk, tetapi mengurangi ${HELP_COST} poin.</li>
+      <li>Kamu hanya punya <b>satu kesempatan</b>. Skor akhir otomatis terkirim ke dosen.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <label for="nm">Nama lengkap</label><input type="text" id="nm" autocomplete="name" placeholder="Sesuai daftar hadir">
+    <label for="ni">NIM</label><input type="text" id="ni" inputmode="text" autocomplete="off" placeholder="Contoh: 23.33.1234">
+    <div class="err" id="er"></div>
+    <button class="btn" id="go">Mulai misi</button>
+  </div>
+  <p class="note">Data kepadatan, kemiskinan, genangan dan harga di dalam game bersifat ilustratif untuk latihan. Aturan keputusan diambil dari materi Pertemuan 8, 9 dan 12 (PW032).</p>`;
+  $("#go").onclick=()=>{
+    const nm=$("#nm").value.trim().replace(/\s+/g," "), ni=$("#ni").value.trim().replace(/\s+/g,"");
+    if(nm.length<3){$("#er").textContent="Isi nama lengkap terlebih dahulu.";return;}
+    if(ni.length<5){$("#er").textContent="Isi NIM dengan benar.";return;}
+    if(!confirmStart()) return;
+    const seed = hashStr(ni+"|"+Date.now()+"|"+Math.random());
+    R = rngFrom(seed);
+    const zs = genZones();
+    const code = (seed.toString(36).toUpperCase()+"XXXXXX").slice(0,6);
+    S = {v:1,name:nm,nim:ni,seed,start:Date.now(),zones:zs,steps:buildSteps(zs),i:0,ans:{},helps:0,helpUsed:{},code,done:false,sent:false,sortItems:null};
+    save(); startTimer(); render();
+  };
+}
+function confirmStart(){
+  // konfirmasi ringan tanpa dialog: tombol berubah dulu
+  const b=$("#go");
+  if(b.dataset.c==="1") return true;
+  b.dataset.c="1"; b.textContent="Yakin? Waktu 20 menit langsung berjalan – ketuk lagi";
+  b.style.background="var(--clay)";
+  return false;
+}
+
+/* ================== INTRO BABAK ================== */
+function mapSvg(){
+  const zs=S.zones;
+  return `<svg class="map" viewBox="0 0 320 200" role="img" aria-label="Peta skematis empat zona">
+    <rect x="0" y="0" width="320" height="200" fill="#e9e2cf"/>
+    <path d="M150 0 L210 0 L175 70 L120 70 Z" fill="#cfd8b8"/>
+    <polygon points="60,10 100,10 80,-20" fill="#a9b48a"/>
+    <path d="M0 120 C 80 110, 200 112, 320 118" stroke="#f2b632" stroke-width="6" fill="none" opacity=".8"/>
+    <text x="250" y="112" font-size="9" fill="#8a6a10" font-weight="700">Ring Road Utara</text>
+    <path d="M232 0 C 240 60, 220 120, 246 200" stroke="#2d7dd2" stroke-width="5" fill="none" opacity=".7"/>
+    <text x="250" y="190" font-size="9" fill="#1f5c9e" font-weight="700">K. Gajah Wong</text>
+    ${zone(105,25,zs[0])}${zone(55,88,zs[1])}${zone(150,140,zs[2])}${zone(250,60,zs[3])}
+  </svg>`;
+  function zone(x,y,z){return `<g><circle cx="${x}" cy="${y}" r="22" fill="${z.col}" stroke="#12503b" stroke-width="2"/><text x="${x}" y="${y+6}" font-size="18" text-anchor="middle">${z.emoji}</text><text x="${x}" y="${y+36}" font-size="10" font-weight="800" text-anchor="middle" fill="#12503b">${esc(z.nama)}</text></g>`;}
+}
+function rIntro(st){
+  const T={
+    1:["Babak 1 · Petakan Risiko","Materi Pertemuan 8",`Setiap zona punya data lapangan. Tentukan <b>strata EHRA</b>-nya, lalu pilih <b>sistem pengelolaan air limbah</b> yang tepat menurut diagram alir pemilihan sistem sanitasi.`,
+       `<div class="helpbox"><b>Ingat kriteria strata EHRA:</b> (1) kepadatan penduduk tinggi, (2) angka kemiskinan tinggi, (3) dialiri sungai, (4) terkena banjir – genangan &gt; 30 cm dan lama genangan &gt; 2 jam. Strata = jumlah kriteria yang terpenuhi (0–4).</div>`],
+    2:["Babak 2 · Rakit Rantai Sanitasi","Materi Pertemuan 9",`Tim sudah menetapkan sistem untuk tiap zona. Sekarang pilih <b>teknologi</b> yang paling sesuai dengan <b>skala layanannya</b> (rumah tangga, lingkungan, atau kota) – ingat simbol tingkat aplikasi o / + / ++.`,""],
+    3:["Babak 3 · Krisis Sampah","Materi Pertemuan 12",`Sampah menumpuk! Pilah sampah secepatnya, pilih armada yang tepat untuk tiap rute, tentukan jenis TPA, dan hitung biaya pengelolaannya.`,""]
+  }[st.b];
+  app.innerHTML = `<h1>${T[0]}</h1><span class="tag">${T[1]}</span>
+    ${st.b===1?`<div class="card">${mapSvg()}</div>`:""}
+    <div class="card"><p>${T[2]}</p>${T[3]}</div>
+    ${st.b===2?sysSummary():""}
+    ${nextBtn("Mulai babak "+st.b+" →")}`;
+  bindNext();
+}
+function sysSummary(){
+  return `<div class="card"><h3>Keputusan sistem per zona</h3>${S.zones.map(z=>`<div class="event"><div class="ico" style="background:${z.col}">${z.emoji}</div><div><b>${esc(z.nama)}</b><br><span class="muted">${esc(SYS[z.sys].nama)}${z.sys==="RTK"?" – warga sepakat membangun IPAL komunal":""}</span></div></div>`).join("")}</div>`;
+}
+
+/* ================== BABAK 1 ================== */
+function clueList(z){
+  const fl = z.floodH>0 ? `Genangan saat hujan lebat: <b>${z.floodH} cm</b> selama <b>${String(z.floodT).replace(".",",")} jam</b>` : "Tidak ada catatan genangan";
+  return `<ul class="clues">
+    <li><div class="ico">👥</div><div>Kepadatan: <b>${z.dens} orang/ha</b> <span class="muted">(rata-rata kabupaten ± ${KAB_AVG} orang/ha)</span></div></li>
+    <li><div class="ico">💰</div><div>Keluarga prasejahtera: <b>${z.poorPct}%</b> <span class="muted">(rata-rata kabupaten ${z.poorAvg}%)</span></div></li>
+    <li><div class="ico">🏞️</div><div>${z.river?`Dilalui sungai: <b>Ya</b> – ${esc(z.riverName)}`:"Dilalui sungai: <b>Tidak</b>"}</div></li>
+    <li><div class="ico">🌧️</div><div>${fl}</div></li>
+    <li><div class="ico">🧱</div><div>Kondisi tanah: <b>${z.soilOk?"sesuai (air tanah dalam, resapan baik)":"tidak sesuai – muka air tanah tinggi (&lt; 1 m)"}</b></div></li>
+    <li><div class="ico">🏬</div><div>Kawasan CBD (pusat perdagangan & jasa dalam RTRW): <b>${z.cbd?(z.cbdNow?"Ya, sudah ada saat ini":"Ya, tetapi baru rencana (belum saat ini)"):"Bukan"}</b></div></li>
+  </ul>`;
+}
+function rStrata(st){
+  const z=S.zones[st.z];
+  const help=`Hitung satu per satu: kepadatan &gt; rata-rata? kemiskinan &gt; rata-rata? dilalui sungai? genangan <b>&gt; 30 cm DAN &gt; 2 jam</b>? Jumlahkan yang "ya".`;
+  app.innerHTML = `<span class="tag">Babak 1 · Zona ${st.z+1}/4</span>${zoneHead(z)}
+    <div class="card"><b>Data lapangan</b>${clueList(z)}</div>
+    <div class="card"><b>Berapa strata EHRA zona ini?</b>${helpBtn("s"+st.z,help)}<div id="q"></div><div id="fb"></div></div>`;
+  bindHelp("s"+st.z,help);
+  const box=document.createElement("div"); box.className="grid5";
+  [0,1,2,3,4].forEach(v=>{const b=document.createElement("button");b.className="opt";b.textContent=v;b.onclick=()=>answer(v);box.appendChild(b);});
+  $("#q").appendChild(box);
+  const prev=S.ans[S.i]; if(prev) show(prev.choice,true);
+  function answer(v){ if(S.ans[S.i]) return; const ok=v===z.strata; S.ans[S.i]={choice:v,pts:ok?60:0,max:60,ok}; save(); show(v,false); updBar(); }
+  function show(v){
+    [...box.children].forEach((b,i)=>{b.disabled=true; if(i===z.strata) b.classList.add("right"); else if(i===v) b.classList.add("wrong");});
+    const c=z.c, L=(t,y)=>`<li>${y?"✅":"⬜"} ${t}</li>`;
+    const ok=v===z.strata;
+    $("#fb").innerHTML = fbHtml(ok?"ok":"bad", ok?"Tepat! +60":"Belum tepat", `Strata EHRA = <b>${z.strata}</b> (jumlah kriteria terpenuhi):<ul style="margin:6px 0 0 0;padding-left:4px;list-style:none">
+      ${L(`Kepadatan tinggi (${z.dens} ${c.padat?'&gt;':'≤'} ${KAB_AVG})`,c.padat)}${L(`Kemiskinan tinggi (${z.poorPct}% ${c.miskin?'&gt;':'&lt;'} ${z.poorAvg}%)`,c.miskin)}${L("Dialiri sungai",c.sungai)}${L(`Banjir: genangan ${z.floodH} cm, ${String(z.floodT).replace(".",",")} jam (syarat &gt; 30 cm dan &gt; 2 jam)`,c.banjir)}</ul>`) + nextBtn();
+    bindNext();
+  }
+}
+function rSys(st){
+  const z=S.zones[st.z];
+  const keys=["CLTS","RT","RTK","TM","TP"];
+  const help=`<b>Diagram alir pemilihan sistem:</b><ol>
+    <li>Kepadatan ≤ 25 orang/ha → Setempat (CLTS–STOPS–MCK+).</li>
+    <li>&gt; 25 dan tanah tidak sesuai → Terpusat jangka panjang.</li>
+    <li>CBD: sudah ada saat ini → Terpusat jangka menengah; belum → Terpusat jangka panjang.</li>
+    <li>Bukan CBD: ≤ 100 → Setempat rumah tangga; &gt; 250 → Terpusat jangka menengah.</li>
+    <li>176–250 (tanah sesuai) → Setempat rumah tangga/komunal.</li>
+    <li>101–175: risiko kesehatan sedang–tinggi (strata ≥ 2) → Setempat RT/komunal; selain itu → Setempat rumah tangga.</li></ol>`;
+  app.innerHTML = `<span class="tag">Babak 1 · Zona ${st.z+1}/4</span>${zoneHead(z)}
+    <div class="card"><b>Data lapangan</b>${clueList(z)}<p class="muted" style="margin:8px 0 0">Strata EHRA zona ini: <b>${z.strata}</b></p></div>
+    <div class="card"><b>Sistem pengelolaan air limbah yang tepat?</b>${helpBtn("y"+st.z,help)}<div id="q"></div><div id="fb"></div></div>`;
+  bindHelp("y"+st.z,help);
+  const box=mcq(keys.map(k=>({label:SYS[k].short})), (idx)=>{ const ok=keys[idx]===z.sys; S.ans[S.i]={choice:idx,pts:ok?90:0,max:90,ok}; save(); show(idx); updBar(); });
+  $("#q").appendChild(box);
+  const prev=S.ans[S.i]; if(prev) show(prev.choice);
+  function show(idx){
+    markOpts(box, idx, keys.map(k=>k===z.sys?1:0));
+    const ok=keys[idx]===z.sys;
+    $("#fb").innerHTML = fbHtml(ok?"ok":"bad", ok?"Tepat! +90":"Belum tepat", `Jawaban: <b>${esc(SYS[z.sys].nama)}</b><div class="path">Jejak diagram alir: ${z.path.map(esc).join(" → ")}</div>`) + nextBtn();
+    bindNext();
+  }
+}
+
+/* ================== BABAK 2 ================== */
+function rTech(st){
+  const z=S.zones[st.z];
+  if(!S.b2) S.b2={};
+  const key=st.z+"_"+st.q;
+  if(!S.b2[key]){ const bq=b2Questions(z); const q=bq.qs[st.q]; S.b2[key]={scale:bq.scale,q:q.q,o:shuffle(q.o)}; save(); }
+  const Q=S.b2[key];
+  const help=`Lihat <b>tingkat aplikasi</b> tiap teknologi (o = tidak sesuai, + = terbatas, ++ = sesuai/cocok) untuk skala <b>${esc(Q.scale)}</b>:<ul>${Q.o.map(o=>`<li>${esc(TECH[o[0]].n)}: ${esc(TECH[o[0]].a)}</li>`).join("")}</ul>`;
+  app.innerHTML = `<span class="tag">Babak 2 · Zona ${st.z+1}/4 · Soal ${st.q+1}/2</span>${zoneHead(z)}
+    <div class="card"><div class="muted">Sistem: <b>${esc(SYS[z.sys].nama)}</b></div><div style="margin-top:6px">Skala layanan: <span class="scale">${esc(Q.scale)}</span></div></div>
+    <div class="card"><b>${esc(Q.q)}</b>${helpBtn("t"+key,help)}<div id="q"></div><div id="fb"></div></div>`;
+  bindHelp("t"+key,help);
+  const box=mcq(Q.o.map(o=>({label:TECH[o[0]].n})), (idx)=>{ const g=Q.o[idx][1]; const pts=g===1?75:g===.5?35:0; S.ans[S.i]={choice:idx,pts,max:75,ok:g===1}; save(); show(idx); updBar(); });
+  $("#q").appendChild(box);
+  const prev=S.ans[S.i]; if(prev) show(prev.choice);
+  function show(idx){
+    markOpts(box, idx, Q.o.map(o=>o[1]));
+    const g=Q.o[idx][1];
+    const best=Q.o.filter(o=>o[1]===1);
+    $("#fb").innerHTML = fbHtml(g===1?"ok":g===.5?"half":"bad", g===1?"Tepat! +75":g===.5?"Kurang ideal (+35)":"Belum tepat",
+      `<p style="margin:0 0 6px">${esc(Q.o[idx][2])}</p>${g!==1?`<p style="margin:0">Pilihan terbaik: <b>${best.map(b=>esc(TECH[b[0]].n)).join(" / ")}</b> – ${esc(best[0][2])}</p>`:""}`) + nextBtn();
+    bindNext();
+  }
+}
+
+/* ================== BABAK 3 ================== */
+function rSort(){
+  if(!S.sortItems){ S.sortItems = shuffle(SAMPAH).slice(0,10).map(x=>({n:x[0],k:x[1],a:null})); S.sortPos=0; S.sortStart=null; save(); }
+  const SORT_SEC=60;
+  app.innerHTML = `<span class="tag">Babak 3 · Pilah Kilat</span><h2>Pilah sampah ini secepatnya!</h2>
+    <div class="card"><p class="muted" style="margin:0">10 sampah, waktu <b>${SORT_SEC} detik</b>. Ketuk kategori yang tepat. Benar = +20.</p>
+    <div id="sortArea"></div></div>`;
+  const area=$("#sortArea");
+  let st=null;
+  if(S.ans[S.i]) return summary();
+  if(!S.sortStart){
+    area.innerHTML = `<button class="btn" id="ss">Mulai pilah (${SORT_SEC} detik)</button>`;
+    $("#ss").onclick=()=>{S.sortStart=Date.now();save();play();};
+  } else play();
+  function left(){return Math.max(0,SORT_SEC-Math.floor((Date.now()-S.sortStart)/1000));}
+  function play(){
+    clearInterval(st);
+    st=setInterval(()=>{const l=left(); const t=$("#sl"); if(t) t.textContent=l; if(l<=0){clearInterval(st); done();}},250);
+    draw();
+  }
+  function draw(){
+    if(S.sortPos>=S.sortItems.length || left()<=0) return done();
+    const it=S.sortItems[S.sortPos];
+    area.innerHTML = `<div style="display:flex;justify-content:space-between;margin-top:10px" class="muted"><span>Sampah ${S.sortPos+1}/10</span><span>⏳ <b id="sl">${left()}</b> detik</span></div>
+      <div class="sortitem flash">${esc(it.n)}</div>
+      <div class="sortbtns">${Object.keys(KAT).map(k=>`<button class="opt" data-k="${k}">${esc(KAT[k])}</button>`).join("")}</div>`;
+    area.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{ it.a=b.dataset.k; S.sortPos++; save(); draw(); });
+  }
+  function done(){
+    clearInterval(st);
+    if(S.ans[S.i]) return summary();
+    const benar=S.sortItems.filter(x=>x.a===x.k).length;
+    S.ans[S.i]={pts:benar*20,max:200,ok:benar>=8,benar}; save(); updBar(); summary();
+  }
+  function summary(){
+    const a=S.ans[S.i];
+    area.innerHTML = fbHtml(a.benar>=8?"ok":a.benar>=5?"half":"bad", `${a.benar}/10 benar · +${a.pts}`,
+      `<table class="br">${S.sortItems.map(x=>`<tr><td>${x.a===x.k?"✅":"❌"} ${esc(x.n)}</td><td style="font-weight:400;font-size:13px">${esc(KAT[x.k])}</td></tr>`).join("")}</table>
+      <p class="muted" style="margin:8px 0 0">Pemilahan di sumber memisahkan sampah basah (kompos) dan kertas/plastik (daur ulang), sehingga hanya residu yang dibawa ke TPA.</p>`) + nextBtn();
+    bindNext();
+  }
+}
+function rFleet(st){
+  const rt=RUTE[st.r];
+  if(!S.fo) S.fo={};
+  if(!S.fo[st.r]){ S.fo[st.r]=shuffle(Object.keys(TRUK)); save(); }
+  const keys=S.fo[st.r];
+  const n = S.steps.filter((s,i)=>s.t==="fleet" && i<=S.i).length;
+  app.innerHTML = `<span class="tag">Babak 3 · Armada ${n}/3</span><h2>Pilih armada pengangkut</h2>
+    <div class="card"><p style="margin:0">🚛 ${esc(rt.q)}</p></div>
+    <div class="card"><b>Armada yang paling sesuai?</b><div id="q"></div><div id="fb"></div></div>`;
+  const box=mcq(keys.map(k=>({label:TRUK[k].n})), idx=>{const ok=keys[idx]===rt.a; S.ans[S.i]={choice:idx,pts:ok?60:0,max:60,ok}; save(); show(idx); updBar();});
+  $("#q").appendChild(box);
+  const prev=S.ans[S.i]; if(prev) show(prev.choice);
+  function show(idx){
+    markOpts(box, idx, keys.map(k=>k===rt.a?1:0));
+    const ok=keys[idx]===rt.a;
+    $("#fb").innerHTML=fbHtml(ok?"ok":"bad", ok?"Tepat! +60":"Belum tepat", `<b>${esc(TRUK[rt.a].n)}</b>: ${esc(TRUK[rt.a].pc)}${!ok?`<p class="muted" style="margin:6px 0 0">Pilihanmu – ${esc(TRUK[keys[idx]].n)}: ${esc(TRUK[keys[idx]].pc)}</p>`:""}`)+nextBtn();
+    bindNext();
+  }
+}
+const TPAQ=[
+  {q:"Sleman merencanakan tempat pemrosesan akhir (TPA) baru. Targetnya: dampak lingkungan minimal dan biaya jangka panjang lebih rendah. Jenis TPA yang dipilih?",
+   o:[["Sanitary landfill",1],["Controlled landfill",0],["Open dumping",0]],
+   ex:"Sanitary landfill: biaya operasional tinggi, tetapi dampak lingkungan minimal dan biaya jangka panjang lebih rendah karena mengurangi dampak lingkungan. Controlled landfill dampaknya masih signifikan; open dumping dampaknya sangat besar."},
+  {q:"Ciri pengelolaan harian yang membedakan sanitary landfill dari controlled landfill adalah …",
+   o:[["Pengurukan, pemadatan, dan penutupan harian dengan tanah",1],["Pengurukan dan pembakaran terbatas",0],["Sampah dibiarkan terbuka tanpa pengolahan",0],["Sampah dibakar setiap hari",0]],
+   ex:"Sanitary landfill: pengurukan, pemadatan, dan penutupan harian dengan tanah. Controlled landfill: pengurukan dan pembakaran terbatas. Open dumping: tanpa pengelolaan khusus."}
+];
+function rTpa(st){
+  const Q=TPAQ[st.q];
+  if(!S.to) S.to={};
+  if(!S.to[st.q]){S.to[st.q]=shuffle(Q.o.map((_,i)=>i));save();}
+  const ord=S.to[st.q];
+  app.innerHTML = `<span class="tag">Babak 3 · Pemrosesan Akhir ${st.q+1}/2</span><h2>Tempat Pemrosesan Akhir</h2>
+    <div class="card"><b>${esc(Q.q)}</b><div id="q"></div><div id="fb"></div></div>`;
+  const box=mcq(ord.map(i=>({label:Q.o[i][0]})), idx=>{const ok=Q.o[ord[idx]][1]===1; S.ans[S.i]={choice:idx,pts:ok?60:0,max:60,ok}; save(); show(idx); updBar();});
+  $("#q").appendChild(box);
+  const prev=S.ans[S.i]; if(prev) show(prev.choice);
+  function show(idx){
+    markOpts(box, idx, ord.map(i=>Q.o[i][1]));
+    const ok=Q.o[ord[idx]][1]===1;
+    $("#fb").innerHTML=fbHtml(ok?"ok":"bad", ok?"Tepat! +60":"Belum tepat", esc(Q.ex))+nextBtn();
+    bindNext();
+  }
+}
+function rCost(){
+  if(!S.cost){ const t=ri(20,60); const kal=pick(["Condongcatur","Caturtunggal","Pakem"]);
+    const right=t*365*BIAYA_PER_TON;
+    const opts=shuffle([[right,1,"benar"],[t*30*BIAYA_PER_TON,0,"bulan"],[t*BIAYA_PER_TON,0,"hari"],[t*365*BIAYA_PER_TON/1000,0,"satuan"]]);
+    S.cost={t,kal,opts}; save(); }
+  const C=S.cost;
+  app.innerHTML = `<span class="tag">Babak 3 · Hitung Biaya</span><h2>Berapa anggaran setahun?</h2>
+    <div class="card"><p style="margin:0">Timbulan sampah yang dikelola di wilayah <b>${esc(C.kal)}</b> sekitar <b>${C.t} ton/hari</b>.</p>
+    <p class="muted" style="margin:8px 0 0">Gunakan acuan total biaya investasi + operasional <b>Rp${fmt(BIAYA_PER_TON)}/ton</b> (contoh perhitungan Permendagri No. 7 Tahun 2021).</p></div>
+    <div class="card"><b>Perkiraan biaya pengelolaan sampah per tahun?</b><div id="q"></div><div id="fb"></div></div>`;
+  const label=v=> v>=1e9?rupiahM(v):rupiahJ(v);
+  const box=mcq(C.opts.map(o=>({label:label(o[0])})), idx=>{const ok=C.opts[idx][1]===1; S.ans[S.i]={choice:idx,pts:ok?100:0,max:100,ok}; save(); show(idx); updBar();});
+  $("#q").appendChild(box);
+  const prev=S.ans[S.i]; if(prev) show(prev.choice);
+  function show(idx){
+    markOpts(box, idx, C.opts.map(o=>o[1]));
+    const ok=C.opts[idx][1]===1; const r=C.t*365*BIAYA_PER_TON;
+    $("#fb").innerHTML=fbHtml(ok?"ok":"bad", ok?"Tepat! +100":"Belum tepat", `${C.t} ton/hari × 365 hari × Rp${fmt(BIAYA_PER_TON)}/ton = <b>${rupiahM(r)}</b> per tahun.`)+nextBtn("Lihat hasil akhir →");
+    bindNext();
+  }
+}
+
+/* ================== AKHIR ================== */
+function babakScore(b){
+  let s=0,m=0; S.steps.forEach((st,i)=>{ const inB = (b===1&&(st.t==="strata"||st.t==="sys"))||(b===2&&st.t==="tech")||(b===3&&["sort","fleet","tpa","cost"].includes(st.t)); if(inB){ m+= ({strata:60,sys:90,tech:75,sort:200,fleet:60,tpa:60,cost:100})[st.t]; if(S.ans[i]) s+=S.ans[i].pts; } });
+  return {s,m};
+}
+function finish(timeout){
+  if(S.done) return renderEnd();
+  clearInterval(tick);
+  const dur=Math.min(TOTAL_SEC,elapsed());
+  const answered=Object.keys(S.ans).length;
+  const totalQ=S.steps.filter(s=>!["intro","end"].includes(s.t)).length;
+  const b1=babakScore(1),b2=babakScore(2),b3=babakScore(3);
+  const acc=(b1.s+b2.s+b3.s)/(b1.m+b2.m+b3.m);
+  const bonus = (!timeout && answered===totalQ) ? Math.round(200*acc*Math.max(0,TOTAL_SEC-dur)/TOTAL_SEC) : 0;
+  const pen=S.helps*HELP_COST;
+  const total=Math.max(0,b1.s+b2.s+b3.s+bonus-pen);
+  S.result={b1:b1.s,b2:b2.s,b3:b3.s,bonus,pen,total,dur,timeout:!!timeout,answered,totalQ};
+  S.done=true; S.i=S.steps.length-1; save();
+  send();
+  renderEnd();
+}
+function gelar(t){
+  if(t>=1700) return "Kepala Bappeda Masa Depan";
+  if(t>=1400) return "Perencana Andal";
+  if(t>=1000) return "Perencana Muda";
+  if(t>=600) return "Staf Magang Bappeda";
+  return "Calon Perencana – ayo pelajari lagi!";
+}
+function events(){
+  const ev=[]; const zs=S.zones;
+  S.steps.forEach((st,i)=>{
+    const a=S.ans[i]; if(!a || a.ok) return;
+    if(st.t==="sys"){const z=zs[st.z];
+      if(z.id==="bantaran") ev.push(["🌊","Musim hujan: sistem yang dipilih untuk bantaran Gajah Wong tidak cocok dengan muka air tanah yang tinggi – limbah meluap ke permukiman."]);
+      else if(z.id==="catur") ev.push(["🏙️","Koridor Jl. Kaliurang–Gejayan terus tumbuh, tetapi rencana jaringan air limbah tidak sesuai – bau dan pencemaran air tanah dikeluhkan warga kos."]);
+      else if(z.id==="pakem") ev.push(["⛰️","Investasi sanitasi di Pakem tidak sesuai kepadatan – anggaran terbuang, sementara daerah resapan tetap terancam."]);
+      else ev.push(["🏘️","Sistem air limbah Condongcatur kurang tepat – risiko kesehatan lingkungan belum turun."]);}
+    if(st.t==="sort" && a.benar<6) ev.push(["🗑️","Sampah tercampur – TPS penuh lebih cepat dan bahan daur ulang ikut terbuang."]);
+    if(st.t==="tpa" && st.q===0) ev.push(["☣️","TPA yang dipilih menimbulkan pencemaran air, udara, dan tanah di sekitarnya."]);
+  });
+  return ev.slice(0,4);
+}
+async function send(){
+  if(!S || S.sent) return;
+  const r=S.result;
+  const body=new URLSearchParams();
+  body.append(F.nama,S.name); body.append(F.nim,S.nim); body.append(F.skor,String(r.total));
+  body.append(F.rinci,`B1 ${r.b1}/600 | B2 ${r.b2}/600 | B3 ${r.b3}/600 | Bonus ${r.bonus} | Petunjuk -${r.pen} | Dijawab ${r.answered}/${r.totalQ}${r.timeout?" | WAKTU HABIS":""}`);
+  body.append(F.durasi,String(r.dur)); body.append(F.kode,S.code);
+  try{
+    await fetch(FORM_URL,{method:"POST",mode:"no-cors",body});
+    S.sent=true; save();
+  }catch(e){ S.sent=false; save(); }
+  const el=$("#sendst"); if(el){ el.innerHTML=sendStatus(); bindRs(); }
+}
+function bindRs(){ const rs=$("#rs"); if(rs) rs.onclick=()=>{rs.disabled=true;send();}; }
+function sendStatus(){
+  return S.sent ? `✅ Skor sudah terkirim ke dosen.` : `⚠️ Skor belum terkirim (cek internet). <button class="btn small" id="rs">Kirim ulang</button>`;
+}
+function renderEnd(){
+  clearInterval(tick);
+  $("#bar").style.display="block"; updBarEnd();
+  const r=S.result;
+  const ev=events();
+  app.innerHTML = `<h1 class="center">Misi selesai${r.timeout?" (waktu habis)":""}</h1>
+    <div class="card center">
+      <div class="muted">${esc(S.name)} · ${esc(S.nim)}</div>
+      <div class="bigscore">${fmt(r.total)}</div><div class="muted">dari 2.000 poin</div>
+      <div class="title">🏅 ${esc(gelar(r.total))}</div>
+      <div class="muted">Kode sesi: <span class="code">${esc(S.code)}</span></div>
+    </div>
+    <div class="card"><table class="br">
+      <tr><td>Babak 1 · Petakan Risiko</td><td>${r.b1}/600</td></tr>
+      <tr><td>Babak 2 · Rantai Sanitasi</td><td>${r.b2}/600</td></tr>
+      <tr><td>Babak 3 · Krisis Sampah</td><td>${r.b3}/600</td></tr>
+      <tr><td>Bonus waktu</td><td>+${r.bonus}</td></tr>
+      <tr><td>Konsultasi ahli</td><td>−${r.pen}</td></tr>
+      <tr><td>Durasi</td><td>${Math.floor(r.dur/60)} mnt ${r.dur%60} dtk</td></tr>
+    </table></div>
+    <div class="card"><h3>Dampak keputusanmu</h3>${ev.length?ev.map(e=>`<div class="event"><div class="ico">${e[0]}</div><div>${esc(e[1])}</div></div>`).join(""):`<div class="event"><div class="ico">🌿</div><div>Keputusanmu menurunkan risiko kesehatan lingkungan di keempat zona. Warga Sleman berterima kasih!</div></div>`}</div>
+    <div class="card center" id="sendst">${sendStatus()}</div>
+    <p class="note center">Tunjukkan layar ini bila diminta dosen. Permainan hanya bisa dimainkan satu kali.</p>`;
+  bindRs();
+}
+function updBarEnd(){ $("#pTime").textContent="Selesai"; $("#pTime").classList.remove("warn"); $("#pScore").textContent=`★ ${fmt(S.result.total)}`; $("#progBar").style.width="100%"; }
+
+/* ================== MULAI ================== */
+(function init(){
+  const prev=load();
+  if(prev && prev.done){ S=prev; renderEnd(); if(!S.sent) send(); return; }
+  if(prev && prev.start && !prev.done){ S=prev; R=rngFrom(S.seed+7); if(remaining()<=0){ finish(true); return; } startTimer(); render(); return; }
+  renderStart();
+})();
+</script>
+</body>
+</html>
