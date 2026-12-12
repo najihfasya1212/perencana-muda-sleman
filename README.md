@@ -4,9 +4,9 @@ Game edukasi berbasis web untuk mata kuliah **Perencanaan Infrastruktur Drainase
 
 Empat mini-game singkat (± 10 menit, maksimal 20 menit, 1.000 poin):
 
-1. **Pilah Cepat** – memilah sampah organik, daur ulang, B3, dan residu (Pertemuan 12).
-2. **Benar atau Salah?** – fakta EHRA, sistem sanitasi setempat/terpusat, teknologi, dan TPA (Pertemuan 8, 9, 12).
-3. **Kartu Pasangan** – memasangkan teknologi sanitasi dan armada sampah dengan fungsinya (Pertemuan 9, 12).
-4. **Urutkan Alurnya** – menyusun rantai sanitasi dan rantai persampahan (Pertemuan 9, 12).
+1. **Pilah Cepat** – memilah sampah organik, daur ulang, B3, dan residu (Pertemuan 10).
+2. **Benar atau Salah?** – fakta EHRA, sistem sanitasi setempat/terpusat, teknologi, dan TPA (Pertemuan 8, 9, 10).
+3. **Kartu Pasangan** – memasangkan teknologi sanitasi dan armada sampah dengan fungsinya (Pertemuan 9, 10).
+4. **Urutkan Alurnya** – menyusun rantai sanitasi dan rantai persampahan (Pertemuan 9, 10).
 
 Dosen: Muhammad Najih Fasya, S.P.W.K., M.Par.
