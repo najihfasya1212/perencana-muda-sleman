@@ -289,7 +289,8 @@ function showStart(){
     <div><span>🕵️</span>Tebak Teknologi</div><div><span>🏘️</span>Kasus Kalurahan</div>
     <div><span>🃏</span>Kartu Pasangan</div><div><span>🔀</span>Urutkan Alurnya</div></div>
     <p class="muted" style="margin:10px 0 0"><b>Tugas rumah</b> · 6 mini-game · ± 20–25 menit (maks. <b>30 menit</b>) · hanya <b>1 kali main</b> · skor otomatis terkirim ke dosen.</p>
-    <p class="muted" style="margin:6px 0 0">⏰ Ditutup <b>${UJI?"(mode uji coba dosen)":fmtWIB(CLOSE)}</b>. Mulailah paling lambat pukul 23.29 WIB agar mendapat waktu penuh 30 menit.</p>
+    <p class="muted" style="margin:6px 0 0">📌 Dihitung sebagai <b>nilai tugas</b> dan <b>presensi kelas minggu ke-10</b>.</p>
+    <p class="muted" style="margin:6px 0 0">⏰ Ditutup <b>${UJI?"(mode uji coba dosen)":fmtWIB(CLOSE)}</b>.</p>
     <p class="muted" style="margin:6px 0 0">Materi: Pertemuan 8 (Sanitasi Perkotaan & EHRA) dan Pertemuan 9 (Teknologi Sanitasi), plus logika sampah sehari-hari.</p></div>
   <div class="card">
     <label for="nm">Nama lengkap</label><input type="text" id="nm" autocomplete="name" placeholder="Sesuai daftar hadir">
@@ -539,10 +540,10 @@ function showEnd(){
       <p class="muted center" style="margin:10px 0 0">Kode sesi: <span class="code">${esc(S.code)}</span></p></div>
     <div class="card center" id="st">${sendStatus()}</div>
     ${mascot("Terima kasih sudah membantu Sleman jadi lebih bersih! Tunjukkan layar ini kalau diminta dosen ya. 🐸💚")}
-    <p class="note">Permainan hanya bisa dimainkan satu kali.</p>`;
+    <p class="note">Permainan hanya bisa dimainkan satu kali. Skor yang terkirim sekaligus menjadi presensi kelas minggu ke-10.</p>`;
   bindRs(); if(!S.sent) send();
 }
-function sendStatus(){return S.sent?"✅ Skor sudah terkirim ke dosen.":`⚠️ Skor belum terkirim (cek internet). <button class="btn" id="rs">Kirim ulang</button>`;}
+function sendStatus(){return S.sent?"✅ Skor dan presensi sudah terkirim ke dosen.":`⚠️ Skor belum terkirim (cek internet). <button class="btn" id="rs">Kirim ulang</button>`;}
 function bindRs(){const b=$("#rs");if(b)b.onclick=()=>{b.disabled=true;send();};}
 let sending=false;
 async function send(){
