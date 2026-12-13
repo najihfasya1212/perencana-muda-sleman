@@ -11,6 +11,8 @@ Versi 4 sebagai tugas rumah, berfokus pada Pertemuan 8 (Sanitasi Perkotaan & EHR
 5. **Kartu Pasangan** (150) – 2 ronde memasangkan teknologi sanitasi dengan cirinya.
 6. **Urutkan Alurnya** (150) – 7 alur: sistem setempat, komunal, terpusat, EHRA, tahapan perencanaan, dan perjalanan sampah.
 
+Dibuka Rabu, 16 Desember 2026 pukul 15.30 WIB dan ditutup pukul 23.59 WIB. Di luar jadwal itu game tidak bisa dimulai, dan pemain yang masih mengerjakan dihentikan otomatis pada pukul 23.59 WIB.
+
 Soal dan kasus diacak untuk tiap mahasiswa. Skor otomatis terkirim ke dosen.
 
 Dosen: Muhammad Najih Fasya, S.P.W.K., M.Par.

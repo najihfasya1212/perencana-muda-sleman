@@ -111,6 +111,11 @@ const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSeKd22GpANFuC1pxlVG4BhR
 const F={nama:"entry.716980926",nim:"entry.1646092827",skor:"entry.1814211630",rinci:"entry.143526046",durasi:"entry.707652156",kode:"entry.1289936122"};
 const KEY="misi_sleman_bersih_v4";
 const TOTAL=30*60;
+// Jadwal tugas (WIB)
+const OPEN=Date.parse("2026-12-16T15:30:00+07:00"), CLOSE=Date.parse("2026-12-16T23:59:59+07:00");
+const UJI=new URLSearchParams(location.search).get("uji")==="dosen-pw032"; // mode uji coba dosen
+const SKEY=UJI?KEY+"_uji":KEY;
+const fmtWIB=t=>new Date(t).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).replace(/\./g,".")+" WIB";
 const GAMES=["pilah","bs","tebak","kasus","mem","urut"];
 const GMAX={pilah:100,bs:200,tebak:150,kasus:250,mem:150,urut:150};
 
@@ -120,19 +125,20 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let S=null, gTick=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||"null");}catch(e){return null;}};
 function pop(txt,color){const d=document.createElement("div");d.className="pop";d.textContent=txt;d.style.color=color||"#16a06f";document.body.appendChild(d);setTimeout(()=>d.remove(),750);}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
 function total(){return Math.round(Object.values(S.sc).reduce((a,b)=>a+b,0));}
+function deadline(){return UJI?S.start+TOTAL*1000:Math.min(S.start+TOTAL*1000,CLOSE);}
 function hud(){
   $("#hd").style.display="block";
-  const r=Math.max(0,TOTAL-Math.floor((Date.now()-S.start)/1000));
+  const r=Math.max(0,Math.ceil((deadline()-Date.now())/1000));
   $("#pT").textContent="⏱ "+String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0");
   $("#pS").textContent="★ "+total();
   [...$("#stp").children].forEach((el,i)=>el.classList.toggle("on", i<S.g || (S.done)));
 }
-function startClock(){clearInterval(gTick);gTick=setInterval(()=>{if(!S||S.done)return clearInterval(gTick);hud();if(Date.now()-S.start>=TOTAL*1000){clearInterval(gTick);finishAll(true);}},1000);}
+function startClock(){clearInterval(gTick);gTick=setInterval(()=>{if(!S||S.done)return clearInterval(gTick);hud();if(Date.now()>=deadline()){clearInterval(gTick);finishAll(true);}},1000);}
 function mascot(txt){return `<div class="mascot"><div class="m">🐸</div><div class="bubble">${txt}</div></div>`;}
 
 /* ===== MATERI ===== */
@@ -259,11 +265,21 @@ const CONTEK_SISTEM=`<b>📖 Contekan diagram alir</b> (cek dari atas, berhenti 
 function init(){
   const p=load();
   if(p&&p.done){S=p;return showEnd();}
-  if(p&&p.start){S=p; if(Date.now()-S.start>=TOTAL*1000) return finishAll(true);
+  if(p&&p.start){S=p; if(Date.now()>=deadline()) return finishAll(true);
     // jika memuat ulang di tengah mini-game, mini-game itu ditutup dengan skor yang sudah didapat
     if(S.inGame){S.inGame=false;S.g++;save();}
     startClock();return showIntro();}
+  if(!UJI && Date.now()<OPEN) return showClosed(false);
+  if(!UJI && Date.now()>=CLOSE) return showClosed(true);
   showStart();
+}
+function showClosed(sudah){
+  app.innerHTML=`<div class="hero"><div class="big">${sudah?"🔒":"⏳"}</div><h1>Misi Sleman Bersih</h1><p style="margin:0">Tugas PW032 – Perencanaan Infrastruktur Drainase dan Sanitasi</p></div>
+  <div class="card center"><h2 style="margin:0 0 6px">${sudah?"Tugas sudah ditutup":"Tugas belum dibuka"}</h2>
+  <p style="margin:0">Dibuka: <b>${fmtWIB(OPEN)}</b><br>Ditutup: <b>${fmtWIB(CLOSE)}</b></p>
+  ${sudah?"":`<p class="muted" style="margin:10px 0 0">Silakan kembali saat tugas dibuka. Pastikan jam di HP-mu sudah benar.</p><button class="btn y" id="rl">Muat ulang</button>`}</div>
+  ${mascot(sudah?"Waktu pengerjaan sudah habis. Sampai jumpa di pertemuan berikutnya! 🐸":"Sabar ya, Kodi masih menyiapkan misinya! 🐸")}`;
+  const b=$("#rl"); if(b) b.onclick=()=>location.reload();
 }
 function showStart(){
   app.innerHTML=`
@@ -273,6 +289,7 @@ function showStart(){
     <div><span>🕵️</span>Tebak Teknologi</div><div><span>🏘️</span>Kasus Kalurahan</div>
     <div><span>🃏</span>Kartu Pasangan</div><div><span>🔀</span>Urutkan Alurnya</div></div>
     <p class="muted" style="margin:10px 0 0"><b>Tugas rumah</b> · 6 mini-game · ± 20–25 menit (maks. <b>30 menit</b>) · hanya <b>1 kali main</b> · skor otomatis terkirim ke dosen.</p>
+    <p class="muted" style="margin:6px 0 0">⏰ Ditutup <b>${UJI?"(mode uji coba dosen)":fmtWIB(CLOSE)}</b>. Mulailah paling lambat pukul 23.29 WIB agar mendapat waktu penuh 30 menit.</p>
     <p class="muted" style="margin:6px 0 0">Materi: Pertemuan 8 (Sanitasi Perkotaan & EHRA) dan Pertemuan 9 (Teknologi Sanitasi), plus logika sampah sehari-hari.</p></div>
   <div class="card">
     <label for="nm">Nama lengkap</label><input type="text" id="nm" autocomplete="name" placeholder="Sesuai daftar hadir">
@@ -284,6 +301,7 @@ function showStart(){
     const nm=$("#nm").value.trim().replace(/\s+/g," "), ni=$("#ni").value.trim().replace(/\s+/g,"");
     if(nm.length<3) return $("#er").textContent="Isi nama lengkap dulu ya.";
     if(ni.length<5) return $("#er").textContent="Isi NIM dengan benar ya.";
+    if(!UJI && (Date.now()<OPEN||Date.now()>=CLOSE)) return init();
     const b=$("#go"); if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Yakin? Waktu langsung berjalan – ketuk lagi";return;}
     S={name:nm,nim:ni,start:Date.now(),g:0,sc:{pilah:0,bs:0,tebak:0,kasus:0,mem:0,urut:0},inGame:false,done:false,sent:false,code:Math.random().toString(36).slice(2,8).toUpperCase()};
     save();startClock();showIntro();
@@ -495,7 +513,7 @@ function title(t){ if(t>=850) return ["🏆","Duta Sanitasi Sleman"]; if(t>=650)
 function finishAll(timeout){
   if(S.done) return showEnd();
   clearInterval(gTick);
-  S.dur=Math.min(TOTAL,Math.floor((Date.now()-S.start)/1000)); S.total=total(); S.timeout=!!timeout; S.done=true; S.inGame=false; save();
+  S.dur=Math.min(TOTAL,Math.floor((Math.min(Date.now(),deadline())-S.start)/1000)); S.total=total(); S.timeout=!!timeout; S.done=true; S.inGame=false; save();
   send(); showEnd(); confetti(90);
 }
 function cityImg(pct){
@@ -531,8 +549,8 @@ async function send(){
   if(!S||S.sent||sending) return; sending=true;
   const body=new URLSearchParams();
   body.append(F.nama,S.name);body.append(F.nim,S.nim);body.append(F.skor,String(S.total));
-  body.append(F.rinci,`v4 | Pilah ${S.sc.pilah} | BenarSalah ${S.sc.bs} | Tebak ${S.sc.tebak} | Kasus ${S.sc.kasus} | Pasangan ${S.sc.mem} | Urut ${S.sc.urut}${S.timeout?" | WAKTU HABIS":""}`);
-  body.append(F.durasi,String(S.dur));body.append(F.kode,S.code);
+  body.append(F.rinci,`v4 | Pilah ${S.sc.pilah} | BenarSalah ${S.sc.bs} | Tebak ${S.sc.tebak} | Kasus ${S.sc.kasus} | Pasangan ${S.sc.mem} | Urut ${S.sc.urut}${S.timeout?" | WAKTU HABIS":""}${UJI?" | UJI COBA DOSEN":""}`);
+  body.append(F.durasi,String(S.dur));body.append(F.kode,(UJI?"UJI-":"")+S.code);
   try{await fetch(FORM_URL,{method:"POST",mode:"no-cors",body});S.sent=true;save();}catch(e){}
   sending=false; const el=$("#st"); if(el){el.innerHTML=sendStatus();bindRs();}
 }
