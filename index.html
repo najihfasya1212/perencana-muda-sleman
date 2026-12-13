@@ -81,6 +81,7 @@ input:focus{outline:none;border-color:var(--g2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:0;background:#fff;border-radius:999px;padding:11px 14px;font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--line);cursor:pointer;color:var(--ink)}
 .chip:disabled{opacity:.25}
+.opts2{display:grid;gap:8px;margin-top:12px}.opt2{text-align:left;border-radius:14px;padding:14px;font-size:16px}.opt2:disabled{opacity:1}.opt2.good{background:#dcf5e8;box-shadow:0 3px 0 #16a06f}.opt2.bad{background:#fde4e4;box-shadow:0 3px 0 #e5484d}.opt2:disabled:not(.good):not(.bad){opacity:.45}
 .score{font-size:60px;font-weight:900;color:var(--g);text-align:center;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
 .city{display:block;width:100%;height:auto;border-radius:16px;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -96,7 +97,7 @@ td{padding:8px 4px;border-top:1px solid var(--line)}td:last-child{text-align:rig
 <body>
 <header id="hd" style="display:none">
   <div class="in"><div class="t">🐸 Misi Sleman Bersih</div><div class="pill" id="pS">★ 0</div><div class="pill" id="pT">20:00</div></div>
-  <div class="steps" id="stp"><i></i><i></i><i></i><i></i></div>
+  <div class="steps" id="stp"><i></i><i></i><i></i><i></i><i></i></div>
 </header>
 <main class="wrap" id="app"></main>
 <script>
@@ -104,10 +105,10 @@ td{padding:8px 4px;border-top:1px solid var(--line)}td:last-child{text-align:rig
 /* ===== KONFIGURASI ===== */
 const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSeKd22GpANFuC1pxlVG4BhRAarIeKdw30_HoXqTJFFgNmrmUw/formResponse";
 const F={nama:"entry.716980926",nim:"entry.1646092827",skor:"entry.1814211630",rinci:"entry.143526046",durasi:"entry.707652156",kode:"entry.1289936122"};
-const KEY="misi_sleman_bersih_v2";
-const TOTAL=20*60;
-const GAMES=["pilah","bs","mem","urut"];
-const GMAX={pilah:250,bs:250,mem:250,urut:250};
+const KEY="misi_sleman_bersih_v3";
+const TOTAL=30*60;
+const GAMES=["pilah","bs","tebak","mem","urut"];
+const GMAX={pilah:200,bs:200,tebak:200,mem:200,urut:200};
 
 /* ===== UTIL ===== */
 const $=s=>document.querySelector(s); const app=$("#app");
@@ -156,7 +157,25 @@ const FAKTA=[
  ["Street sweeper cocok untuk jalan protokol yang harus cepat bersih.",1,"Betul! Misalnya Ring Road Utara di pagi hari."],
  ["Pemilahan sampah hanya bisa dilakukan di TPA.",0,"Salah. Sampah bisa (dan sebaiknya) dipilah sejak di sumber, yaitu di rumah."],
  ["Armroll truck harganya murah dan hidroliknya jarang rusak.",0,"Salah. Armroll praktis dan bersih, tetapi mahal dan hidroliknya sering rusak."],
- ["Truk biasa harganya relatif murah dan perawatannya mudah.",1,"Betul! Kekurangannya: kurang sehat dan butuh banyak tenaga."]
+ ["Truk biasa harganya relatif murah dan perawatannya mudah.",1,"Betul! Kekurangannya: kurang sehat dan butuh banyak tenaga."],
+ ["Daerah dengan Strata EHRA tinggi berarti risiko kesehatan lingkungannya rendah.",0,"Salah. Makin tinggi stratanya, makin tinggi risikonya."],
+ ["Genangan 20 cm selama 1 jam sudah memenuhi kriteria banjir EHRA.",0,"Salah. Syaratnya genangan lebih dari 30 cm dan lebih dari 2 jam."],
+ ["Wilayah yang dialiri sungai adalah salah satu kriteria strata EHRA.",1,"Betul! Bersama kepadatan, kemiskinan, dan banjir."],
+ ["Kepadatan lebih dari 250 orang/ha mengarah ke sistem terpusat.",1,"Betul! Menurut diagram alir, kawasan sangat padat diarahkan ke sistem terpusat."],
+ ["Kondisi tanah yang tidak sesuai, misalnya air tanah dangkal, cocok untuk tangki septik.",0,"Salah. Tanah yang tidak sesuai justru mengarahkan pilihan ke sistem terpusat."],
+ ["Sistem komunal melayani sekelompok rumah dengan IPAL bersama.",1,"Betul! Contohnya IPAL komunal di satu kampung."],
+ ["Saluran limbah konvensional paling cocok untuk skala kota.",1,"Betul! Tingkat aplikasinya ++ untuk skala kota."],
+ ["Small-bore sewer menyalurkan air limbah yang sudah bebas padatan.",1,"Betul! Nama lainnya saluran limbah bebas zat padat."],
+ ["ABR (Anaerobic Baffled Reactor) cocok untuk skala lingkungan.",1,"Betul! ABR sering dipakai untuk IPAL komunal."],
+ ["Reaktor biogas hanya cocok untuk skala kota.",0,"Salah. Biogas paling cocok untuk skala lingkungan (++), bukan kota."],
+ ["UASB bisa dipakai untuk skala lingkungan maupun kota.",1,"Betul! Tingkat aplikasinya ++ di keduanya."],
+ ["Tangki septik dibuat kedap air.",1,"Betul! Supaya air limbah tidak merembes mencemari air tanah."],
+ ["Dump truck memudahkan bongkar muat sampah tanpa banyak tenaga.",1,"Betul! Kekurangannya, perawatannya cukup sulit."],
+ ["Compactor truck paling cepat untuk pengumpulan sampah dari rumah ke rumah (door to door).",0,"Salah. Compactor justru memakan waktu lama untuk door to door."],
+ ["Controlled landfill menggunakan pengurukan dan pembakaran terbatas.",1,"Betul! Dampak lingkungannya masih signifikan."],
+ ["Baterai bekas boleh dibuang bersama sampah organik.",0,"Salah. Baterai termasuk sampah B3 dan harus dipisahkan."],
+ ["TPS adalah tempat pemrosesan akhir sampah.",0,"Salah. TPS = tempat penampungan sementara; pemrosesan akhir ada di TPA."],
+ ["Biaya pengelolaan sampah bisa dihitung dalam satuan rupiah per ton.",1,"Betul! Contohnya acuan dalam Permendagri No. 7 Tahun 2021."]
 ];
 // Kartu Pasangan (P9 & P12)
 const PAIRS=[
@@ -167,14 +186,42 @@ const PAIRS=[
  ["🗜️","Compactor","📦","Memadatkan, muat lebih banyak"],
  ["⛰️","Sanitary Landfill","🟫","Ditutup tanah setiap hari"],
  ["🔥","Reaktor Biogas","🍳","Limbah jadi gas memasak"],
- ["🏭","IPAL Terpusat","🚿","Menerima air limbah lewat pipa"]
+ ["🏭","IPAL Terpusat","🚿","Menerima air limbah lewat pipa"],
+ ["🚚","Dump Truck","💪","Bongkar muat tanpa banyak tenaga"],
+ ["🏗️","Armroll Truck","🗃️","Mengangkut kontainer sampah"],
+ ["🧱","ABR","🏘️","IPAL komunal skala lingkungan"],
+ ["🌊","Kolam Stabilisasi","🗺️","Butuh lahan luas, skala kota"],
+ ["🚰","Small-bore Sewer","💧","Air limbah bebas padatan"],
+ ["🌱","Komposting","🌿","Sampah organik jadi pupuk"]
 ];
 // Urutkan Alur (P9 & P12)
 const ALUR=[
  {t:"Perjalanan tinja – sistem setempat",s:["🚽 Kloset","🛢️ Tangki septik","🚛 Truk penyedot tinja","🏭 Pengolahan lumpur"]},
  {t:"Perjalanan air limbah – sistem terpusat",s:["🚽 Kloset rumah","🕳️ Saluran/pipa limbah","🏭 IPAL terpusat","🏞️ Sungai (air sudah diolah)"]},
  {t:"Perjalanan sampah rumah tangga",s:["🗑️ Wadah di rumah","🛺 Gerobak pengumpul","📍 TPS","🚚 Truk pengangkut","⛰️ TPA"]},
- {t:"Perjalanan sampah organik",s:["🍌 Dipilah di rumah","🧺 Dikumpulkan terpisah","🌱 Dikomposkan","🌻 Kompos untuk tanaman"]}
+ {t:"Perjalanan sampah organik",s:["🍌 Dipilah di rumah","🧺 Dikumpulkan terpisah","🌱 Dikomposkan","🌻 Kompos untuk tanaman"]},
+ {t:"Perjalanan sampah daur ulang",s:["🧴 Botol & kardus dipilah","♻️ Dikumpulkan bank sampah","🏭 Diolah industri daur ulang","🎁 Jadi produk baru"]},
+ {t:"Air limbah – sistem komunal",s:["🚽 Kloset rumah","🛢️ Tangki interseptor","🚰 Saluran small-bore","🧱 IPAL komunal (ABR)"]},
+ {t:"Menentukan strata EHRA",s:["📋 Kumpulkan data 4 kriteria","✅ Hitung kriteria yang terpenuhi","🔢 Tetapkan strata 0–4","🎯 Prioritaskan wilayah strata tinggi"]}
+];
+// Tebak Teknologi (P8, P9, P10)
+const TEBAK=[
+ ["Aku truk yang menguras lumpur tinja dari tangki septik warga.","Truk penyedot tinja","Tingkat aplikasinya ++ di skala rumah tangga, lingkungan, dan kota."],
+ ["Aku bak kedap air di tiap rumah untuk menampung dan mengolah air limbah.","Tangki septik","Termasuk sistem setempat skala rumah tangga."],
+ ["Aku fasilitas mandi-cuci-kakus yang dipakai bersama 20–200 KK.","MCK umum","Cocok untuk skala lingkungan, bagian dari program MCK++."],
+ ["Aku kolam luas untuk mengolah air limbah skala kota.","Kolam stabilisasi","Butuh lahan luas, tingkat aplikasinya ++ di skala kota."],
+ ["Aku mengubah limbah organik menjadi gas untuk memasak.","Reaktor biogas","Paling cocok di skala lingkungan."],
+ ["Aku tangki bersekat-sekat yang sering dipakai di IPAL komunal.","ABR","Anaerobic Baffled Reactor, skala lingkungan ++."],
+ ["Aku truk yang membawa kontainer sampah yang bisa diangkat dan diganti.","Armroll truck","Praktis dan bersih, tetapi mahal dan butuh lokasi kontainer."],
+ ["Aku kendaraan yang menyapu jalan protokol dengan cepat.","Street sweeper","Investasi dan perawatannya mahal."],
+ ["Aku memadatkan sampah supaya muatan lebih banyak.","Compactor truck","Tetapi lama jika dipakai door to door."],
+ ["Aku TPA yang sampahnya dipadatkan dan ditutup tanah setiap hari.","Sanitary landfill","Dampak lingkungannya paling kecil."],
+ ["Aku cara buang sampah tanpa pengelolaan khusus, sampah dibiarkan terbuka.","Open dumping","Dampak lingkungannya paling besar."],
+ ["Aku tempat penampungan sementara sebelum sampah diangkut truk.","TPS","Tempat Penampungan Sementara."],
+ ["Aku jaringan pipa besar yang membawa air limbah kota ke IPAL.","Saluran limbah konvensional","Tingkat aplikasinya ++ di skala kota."],
+ ["Aku program sanitasi yang digerakkan oleh masyarakat sendiri.","STBM","Sanitasi Total Berbasis Masyarakat."],
+ ["Aku survei untuk menilai risiko kesehatan lingkungan suatu wilayah.","EHRA","Environmental Health Risk Assessment."],
+ ["Aku sistem yang mengolah air limbah di tempat, dekat sumbernya.","Sistem setempat","Contohnya tangki septik di tiap rumah."]
 ];
 
 /* ===== ALUR APLIKASI ===== */
@@ -192,8 +239,9 @@ function showStart(){
   <div class="hero"><div class="big">🐸</div><h1>Misi Sleman Bersih</h1><p style="margin:0">Bantu Kodi si katak Kali Gajah Wong membuat Sleman bebas sampah dan limbah!</p></div>
   <div class="card"><div class="gamelist">
     <div><span>🗑️</span>Pilah Cepat</div><div><span>✅</span>Benar atau Salah?</div>
-    <div><span>🃏</span>Kartu Pasangan</div><div><span>🔀</span>Urutkan Alurnya</div></div>
-    <p class="muted" style="margin:10px 0 0">4 mini-game singkat · ± 12 menit (maks. 20 menit) · hanya <b>1 kali main</b> · skor otomatis terkirim ke dosen.</p></div>
+    <div><span>🕵️</span>Tebak Teknologi</div><div><span>🃏</span>Kartu Pasangan</div>
+    <div style="grid-column:1/-1"><span>🔀</span>Urutkan Alurnya</div></div>
+    <p class="muted" style="margin:10px 0 0"><b>Tugas rumah</b> · 5 mini-game · ± 20–25 menit (maks. <b>30 menit</b>) · hanya <b>1 kali main</b> · skor otomatis terkirim ke dosen.</p></div>
   <div class="card">
     <label for="nm">Nama lengkap</label><input type="text" id="nm" autocomplete="name" placeholder="Sesuai daftar hadir">
     <label for="ni">NIM</label><input type="text" id="ni" autocomplete="off" placeholder="Contoh: 23.33.1234">
@@ -205,59 +253,59 @@ function showStart(){
     if(nm.length<3) return $("#er").textContent="Isi nama lengkap dulu ya.";
     if(ni.length<5) return $("#er").textContent="Isi NIM dengan benar ya.";
     const b=$("#go"); if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Yakin? Waktu langsung berjalan – ketuk lagi";return;}
-    S={name:nm,nim:ni,start:Date.now(),g:0,sc:{pilah:0,bs:0,mem:0,urut:0},inGame:false,done:false,sent:false,code:Math.random().toString(36).slice(2,8).toUpperCase()};
+    S={name:nm,nim:ni,start:Date.now(),g:0,sc:{pilah:0,bs:0,tebak:0,mem:0,urut:0},inGame:false,done:false,sent:false,code:Math.random().toString(36).slice(2,8).toUpperCase()};
     save();startClock();showIntro();
   };
 }
 const INTRO={
-  pilah:["🗑️ Pilah Cepat","Sampah datang bertubi-tubi! Ketuk tempat sampah yang tepat sebelum waktunya habis. Benar berturut-turut = bonus combo! 🔥","Materi: pemilahan sampah di sumber (Pertemuan 10)"],
-  bs:["✅ Benar atau Salah?","Baca pernyataannya, lalu tebak: Benar atau Salah? Jawab cepat, setiap kartu hanya 12 detik.","Materi: EHRA, sistem sanitasi, teknologi & TPA"],
-  mem:["🃏 Kartu Pasangan","Buka dua kartu, cari pasangan teknologi dan fungsinya. Makin sedikit salah buka, makin besar skornya!","Materi: teknologi sanitasi & armada sampah (Pertemuan 9 & 10)"],
-  urut:["🔀 Urutkan Alurnya","Ketuk tahapan sesuai urutan yang benar, dari awal sampai akhir.","Materi: rantai sanitasi & rantai persampahan"]
+  pilah:["🗑️ Pilah Cepat","Ada 30 sampah, masing-masing 6 detik. Ketuk tempat sampah yang tepat sebelum waktunya habis. Kejar combo! 🔥","Materi: pemilahan sampah di sumber (Pertemuan 10)"],
+  bs:["✅ Benar atau Salah?","Ada 24 kartu pernyataan. Tebak: Benar atau Salah? Setiap kartu punya waktu 15 detik.","Materi: EHRA, sistem sanitasi, teknologi & TPA"],
+  tebak:["🕵️ Tebak Teknologi","Kodi membacakan ciri-ciri sebuah teknologi atau istilah. Tebak siapa dia! Ada 12 soal, masing-masing 20 detik.","Materi: teknologi sanitasi, persampahan & EHRA (Pertemuan 8, 9 & 10)"],
+  mem:["🃏 Kartu Pasangan","Ada 2 ronde. Buka dua kartu, cari pasangan teknologi dan fungsinya. Makin sedikit salah buka, makin besar skornya!","Materi: teknologi sanitasi & armada sampah (Pertemuan 9 & 10)"],
+  urut:["🔀 Urutkan Alurnya","Ada 7 alur. Ketuk tahapan sesuai urutan yang benar, dari awal sampai akhir.","Materi: rantai sanitasi & rantai persampahan"]
 };
 function showIntro(){
   hud(); window.scrollTo(0,0);
   if(S.g>=GAMES.length) return finishAll(false);
   const k=GAMES[S.g], t=INTRO[k];
-  app.innerHTML=`<h1>Game ${S.g+1} dari 4</h1>${mascot(`<b>${t[0]}</b><br>${t[1]}`)}<p class="muted center">${t[2]}</p><button class="btn y" id="go">Mulai ${t[0].split(" ").slice(1).join(" ")}!</button>`;
-  $("#go").onclick=()=>{S.inGame=true;save();({pilah:gPilah,bs:gBS,mem:gMem,urut:gUrut})[k]();};
+  app.innerHTML=`<h1>Game ${S.g+1} dari ${GAMES.length}</h1>${mascot(`<b>${t[0]}</b><br>${t[1]}`)}<p class="muted center">${t[2]}</p><button class="btn y" id="go">Mulai ${t[0].split(" ").slice(1).join(" ")}!</button>`;
+  $("#go").onclick=()=>{S.inGame=true;save();({pilah:gPilah,bs:gBS,tebak:gTebak,mem:gMem,urut:gUrut})[k]();};
 }
 function endGame(k,pts,msg){
   S.sc[k]=Math.min(GMAX[k],Math.max(0,Math.round(pts)));S.inGame=false;S.g++;save();hud();
-  app.innerHTML=`<h1>Game selesai! 🎉</h1><div class="card center"><div class="muted">${esc(INTRO[k][0])}</div><div class="score">+${S.sc[k]}</div><div class="muted">dari ${GMAX[k]} poin</div></div>${msg||""}<button class="btn y" id="go">${S.g<4?"Lanjut ke game berikutnya →":"Lihat skor akhir →"}</button>`;
+  app.innerHTML=`<h1>Game selesai! 🎉</h1><div class="card center"><div class="muted">${esc(INTRO[k][0])}</div><div class="score">+${S.sc[k]}</div><div class="muted">dari ${GMAX[k]} poin</div></div>${msg||""}<button class="btn y" id="go">${S.g<GAMES.length?"Lanjut ke game berikutnya →":"Lihat skor akhir →"}</button>`;
   $("#go").onclick=showIntro;
   if(S.sc[k]>=GMAX[k]*0.8) confetti(40);
 }
 
 /* ===== GAME 1: PILAH CEPAT ===== */
 function gPilah(){
-  const DUR=60, PER=6; let pts=0, combo=0, ok=0, n=0, miss=[];
-  const items=shuffle(SAMPAH).concat(shuffle(SAMPAH)); let idx=0, end=Date.now()+DUR*1000, itemEnd=0, lock=false, t=null, stopped=false;
-  app.innerHTML=`<div class="hud"><span>🗑️ Pilah Cepat</span><span>⏳ <b id="lt">${DUR}</b> dtk</span></div>
+  const N=30, PER=6, PT=200/N; let pts=0, combo=0, ok=0, n=0, miss=[];
+  const items=shuffle(SAMPAH).concat(shuffle(SAMPAH)).slice(0,N); let idx=0, itemEnd=0, lock=false, t=null, stopped=false;
+  app.innerHTML=`<div class="hud"><span>🗑️ Pilah Cepat</span><span>Sampah <b id="lt">1</b>/${N}</span></div>
     <div class="item" id="it"><div class="e" id="ie"></div><div class="n" id="in"></div><div class="tb" id="tb"></div></div>
     <div class="combo" id="cb"></div>
     <div class="bins">${Object.keys(BIN).map(k=>`<button class="bin ${k}" data-k="${k}"><span>${BIN[k][0]}</span>${BIN[k][1]}</button>`).join("")}</div>
     <div class="hud"><span>Benar: <b id="okc">0</b></span><span>Skor: <b id="pc">0</b></span></div>`;
   document.querySelectorAll(".bin").forEach(b=>b.onclick=()=>choose(b.dataset.k));
-  function show(){ if(stopped) return; if(Date.now()>=end) return stop(); const it=items[idx%items.length]; $("#ie").textContent=it[0]; $("#in").textContent=it[1]; itemEnd=Date.now()+PER*1000; lock=false; const el=$("#it"); el.classList.remove("shake"); }
-  function choose(k){ if(lock||stopped) return; lock=true; const it=items[idx%items.length]; n++;
-    if(k===it[2]){ok++;combo++;const add=10+(combo>=3?5:0);pts+=add;pop(combo>=3?`+${add} 🔥x${combo}`:`+${add}`);buzz(20);}
+  function show(){ if(stopped) return; if(idx>=N) return stop(); const it=items[idx]; $("#ie").textContent=it[0]; $("#in").textContent=it[1]; $("#lt").textContent=idx+1; itemEnd=Date.now()+PER*1000; lock=false; $("#it").classList.remove("shake"); }
+  function upd(){ $("#okc").textContent=ok;$("#pc").textContent=Math.round(pts);$("#cb").textContent=combo>=3?`🔥 Combo x${combo}!`:""; S.sc.pilah=Math.min(200,Math.round(pts));save();hud(); }
+  function choose(k){ if(lock||stopped) return; lock=true; const it=items[idx]; n++;
+    if(k===it[2]){ok++;combo++;pts+=PT;pop(combo>=3?`+7 🔥x${combo}`:"+7");buzz(20);}
     else{combo=0;miss.push(it);pop(`${BIN[it[2]][0]} ${BIN[it[2]][1]}`,"#e5484d");$("#it").classList.add("shake");buzz([40,40,40]);}
-    $("#okc").textContent=ok;$("#pc").textContent=pts;$("#cb").textContent=combo>=3?`🔥 Combo x${combo}!`:"";
-    S.sc.pilah=Math.min(250,pts);save();hud();
-    idx++; setTimeout(show, k===it[2]?250:700);
+    upd(); idx++; setTimeout(show, k===it[2]?250:900);
   }
-  t=setInterval(()=>{const now=Date.now();const l=Math.max(0,Math.ceil((end-now)/1000));$("#lt").textContent=l;
+  t=setInterval(()=>{const now=Date.now();
     const f=Math.max(0,(itemEnd-now)/(PER*1000));const tb=$("#tb");if(tb)tb.style.width=(f*100)+"%";
-    if(now>=end) return stop(); if(!lock&&now>=itemEnd){lock=true;combo=0;const it=items[idx%items.length];miss.push(it);n++;pop("⏰ Waktu!","#ff8a3d");idx++;setTimeout(show,500);} },100);
+    if(!lock&&!stopped&&idx<N&&now>=itemEnd){lock=true;combo=0;const it=items[idx];miss.push(it);n++;pop("⏰ Waktu!","#ff8a3d");upd();idx++;setTimeout(show,600);} },100);
   show();
-  function stop(){ if(stopped) return; stopped=true; clearInterval(t); const uniq=[...new Map(miss.map(m=>[m[1],m])).values()].slice(0,6);
-    endGame("pilah",pts, `<div class="card"><b>${ok} benar dari ${n} sampah</b>${uniq.length?`<p class="muted" style="margin:8px 0 4px">Yang masih keliru:</p>${uniq.map(m=>`<div>${m[0]} ${esc(m[1])} → <b>${BIN[m[2]][0]} ${BIN[m[2]][1]}</b></div>`).join("")}`:"<p>Sempurna! 👏</p>"}</div>`); }
+  function stop(){ if(stopped) return; stopped=true; clearInterval(t); const uniq=[...new Map(miss.map(m=>[m[1],m])).values()].slice(0,8);
+    endGame("pilah",Math.round(pts), `<div class="card"><b>${ok} benar dari ${N} sampah</b>${uniq.length?`<p class="muted" style="margin:8px 0 4px">Yang masih keliru:</p>${uniq.map(m=>`<div>${m[0]} ${esc(m[1])} → <b>${BIN[m[2]][0]} ${BIN[m[2]][1]}</b></div>`).join("")}`:"<p>Sempurna! 👏</p>"}</div>`); }
 }
 
 /* ===== GAME 2: BENAR ATAU SALAH ===== */
 function gBS(){
-  const deck=shuffle(FAKTA).slice(0,10), PER=12; let i=0, pts=0, ok=0, t=null, lock=false, end=0;
+  const deck=shuffle(FAKTA).slice(0,24), PER=15; let i=0, pts=0, ok=0, t=null, lock=false, end=0;
   function draw(){ if(i>=deck.length) return endGame("bs",pts,`<div class="card center"><b>${ok} dari ${deck.length} benar</b></div>`);
     const f=deck[i]; lock=false; end=Date.now()+PER*1000;
     app.innerHTML=`<div class="hud"><span>✅ Benar atau Salah?</span><span>Kartu ${i+1}/${deck.length}</span></div>
@@ -267,39 +315,70 @@ function gBS(){
     clearInterval(t); t=setInterval(()=>{const r=Math.max(0,end-Date.now()); const tb=$("#tb"); if(tb) tb.style.width=(100*r/(PER*1000))+"%"; if(r<=0&&!lock) ans(-1);},100);
   }
   function ans(v){ if(lock) return; lock=true; clearInterval(t); const f=deck[i]; const right=v===f[1];
-    if(right){ok++;pts+=25;pop("+25");buzz(20);} else { $("#fc").classList.add("shake"); buzz([40,40,40]); }
-    S.sc.bs=pts;save();hud();
+    if(right){ok++;pts+=200/24;pop("+8");buzz(20);} else { $("#fc").classList.add("shake"); buzz([40,40,40]); }
+    S.sc.bs=Math.round(pts);save();hud();
     $("#ex").innerHTML=`<div class="expl ${right?"ok":"no"}">${v===-1?"⏰ Waktu habis! ":""}${esc(f[2])}</div><button class="btn" id="nx">${i+1<deck.length?"Kartu berikutnya →":"Selesai →"}</button>`;
     $("#bt").disabled=$("#bf").disabled=true; $("#nx").onclick=()=>{i++;draw();};
   }
   draw();
 }
 
-/* ===== GAME 3: KARTU PASANGAN ===== */
+/* ===== GAME 4: KARTU PASANGAN (2 ronde) ===== */
 function gMem(){
-  const pairs=shuffle(PAIRS).slice(0,6); const DUR=120;
-  const cards=shuffle(pairs.flatMap((p,i)=>[{id:i,e:p[0],t:p[1]},{id:i,e:p[2],t:p[3]}]));
-  let open=[], found=0, misses=0, lock=false, end=Date.now()+DUR*1000, t=null, stopped=false;
-  app.innerHTML=`<div class="hud"><span>🃏 Kartu Pasangan</span><span>⏳ <b id="lt">${DUR}</b> dtk</span></div>
-    <p class="muted center" style="margin:4px 0 0">Pasangkan teknologi dengan fungsinya</p>
-    <div class="mem" id="mm">${cards.map((c,i)=>`<button class="mc" data-i="${i}"><div class="in"><div class="fa">🐸</div><div class="ba"><div><b>${c.e}</b>${esc(c.t)}</div></div></div></button>`).join("")}</div>
-    <div class="hud"><span>Pasangan: <b id="fd">0</b>/6</span><span>Salah buka: <b id="ms">0</b></span></div>`;
-  const els=[...document.querySelectorAll(".mc")];
-  els.forEach(el=>el.onclick=()=>flip(+el.dataset.i));
-  t=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$("#lt").textContent=l;if(l<=0)stop();},250);
-  function score(){return found*30 + (found===6? Math.max(0,70-misses*7):0);}
-  function flip(i){ if(stopped||lock||open.includes(i)||els[i].classList.contains("done")) return;
-    els[i].classList.add("open"); open.push(i);
-    if(open.length===2){ lock=true; const [a,b]=open;
-      if(cards[a].id===cards[b].id){ setTimeout(()=>{els[a].classList.add("done");els[b].classList.add("done");open=[];lock=false;found++;$("#fd").textContent=found;pop("+30");buzz(20);S.sc.mem=score();save();hud(); if(found===6) stop();},350); }
-      else { misses++; $("#ms").textContent=misses; setTimeout(()=>{els[a].classList.remove("open");els[b].classList.remove("open");open=[];lock=false;},800); }
+  const all=shuffle(PAIRS).slice(0,12); const sets=[all.slice(0,6),all.slice(6,12)]; const DUR=120;
+  let rnd=0, total=0, log=[];
+  function play(){
+    const pairs=sets[rnd];
+    const cards=shuffle(pairs.flatMap((p,i)=>[{id:i,e:p[0],t:p[1]},{id:i,e:p[2],t:p[3]}]));
+    let open=[], found=0, misses=0, lock=false, end=Date.now()+DUR*1000, t=null, stopped=false;
+    app.innerHTML=`<div class="hud"><span>🃏 Kartu Pasangan · Ronde ${rnd+1}/2</span><span>⏳ <b id="lt">${DUR}</b> dtk</span></div>
+      <p class="muted center" style="margin:4px 0 0">Pasangkan teknologi dengan fungsinya</p>
+      <div class="mem" id="mm">${cards.map((c,i)=>`<button class="mc" data-i="${i}"><div class="in"><div class="fa">🐸</div><div class="ba"><div><b>${c.e}</b>${esc(c.t)}</div></div></div></button>`).join("")}</div>
+      <div class="hud"><span>Pasangan: <b id="fd">0</b>/6</span><span>Salah buka: <b id="ms">0</b></span></div>`;
+    const els=[...document.querySelectorAll(".mc")];
+    els.forEach(el=>el.onclick=()=>flip(+el.dataset.i));
+    t=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));const x=$("#lt");if(x)x.textContent=l;if(l<=0)stop();},250);
+    function score(){return found*12 + (found===6? Math.max(0,28-misses*4):0);}
+    function flip(i){ if(stopped||lock||open.includes(i)||els[i].classList.contains("done")) return;
+      els[i].classList.add("open"); open.push(i);
+      if(open.length===2){ lock=true; const [a,b]=open;
+        if(cards[a].id===cards[b].id){ setTimeout(()=>{els[a].classList.add("done");els[b].classList.add("done");open=[];lock=false;found++;$("#fd").textContent=found;pop("+12");buzz(20);S.sc.mem=Math.min(200,total+score());save();hud(); if(found===6) stop();},350); }
+        else { misses++; $("#ms").textContent=misses; setTimeout(()=>{els[a].classList.remove("open");els[b].classList.remove("open");open=[];lock=false;},800); }
+      }
+    }
+    function stop(){ if(stopped) return; stopped=true; clearInterval(t); const sc=score(); total+=sc; S.sc.mem=Math.min(200,total); save(); hud();
+      log.push(`<b>Ronde ${rnd+1}: ${found}/6 pasangan · ${misses} kali salah buka (+${sc})</b>`+pairs.map(p=>`<div>${p[0]} ${esc(p[1])} ↔ ${p[2]} ${esc(p[3])}</div>`).join(""));
+      if(rnd===0){ app.innerHTML=`<h2>Ronde 1 selesai! +${sc}</h2><div class="card">${log[0]}</div><button class="btn y" id="r2">Lanjut ronde 2 →</button>`; $("#r2").onclick=()=>{rnd=1;play();}; }
+      else endGame("mem",total,`<div class="card">${log.join('<hr style="border:0;border-top:1px solid #d7e7df;margin:10px 0">')}</div>`);
     }
   }
-  function stop(){ if(stopped) return; stopped=true; clearInterval(t); const pts=score();
-    endGame("mem",pts,`<div class="card"><b>${found}/6 pasangan · ${misses} kali salah buka</b><div style="margin-top:8px">${pairs.map(p=>`<div>${p[0]} ${esc(p[1])} ↔ ${p[2]} ${esc(p[3])}</div>`).join("")}</div></div>`); }
+  play();
 }
 
-/* ===== GAME 4: URUTKAN ALUR ===== */
+/* ===== GAME 3: TEBAK TEKNOLOGI ===== */
+function gTebak(){
+  const deck=shuffle(TEBAK).slice(0,12), PER=20; let i=0, pts=0, ok=0, t=null, lock=false, end=0;
+  const pool=[...new Set(TEBAK.map(x=>x[1]))];
+  function draw(){ if(i>=deck.length) return endGame("tebak",pts,`<div class="card center"><b>${ok} dari ${deck.length} tebakan benar</b></div>`);
+    const q=deck[i]; lock=false; end=Date.now()+PER*1000;
+    const opts=shuffle([q[1],...shuffle(pool.filter(x=>x!==q[1])).slice(0,3)]);
+    app.innerHTML=`<div class="hud"><span>🕵️ Tebak Teknologi</span><span>Soal ${i+1}/${deck.length}</span></div>
+      ${mascot(`<b>Siapa aku?</b><br>${esc(q[0])}`)}<div class="tbar"><i id="tb"></i></div>
+      <div class="opts2" id="op">${opts.map(o=>`<button class="chip opt2" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="ex"></div>`;
+    document.querySelectorAll(".opt2").forEach(b=>b.onclick=()=>ans(b.dataset.v,b));
+    clearInterval(t); t=setInterval(()=>{const r=Math.max(0,end-Date.now()); const tb=$("#tb"); if(tb) tb.style.width=(100*r/(PER*1000))+"%"; if(r<=0&&!lock) ans(null,null);},100);
+  }
+  function ans(v,btn){ if(lock) return; lock=true; clearInterval(t); const q=deck[i]; const right=v===q[1];
+    document.querySelectorAll(".opt2").forEach(b=>{b.disabled=true; if(b.dataset.v===q[1]) b.classList.add("good"); else if(b===btn) b.classList.add("bad");});
+    if(right){ok++;pts+=200/12;pop("+17");buzz(20);} else buzz([40,40,40]);
+    S.sc.tebak=Math.round(pts);save();hud();
+    $("#ex").innerHTML=`<div class="expl ${right?"ok":"no"}">${v===null?"⏰ Waktu habis! ":""}${right?"Betul! ":""}Jawabannya: <b>${esc(q[1])}</b>. ${esc(q[2])}</div><button class="btn" id="nx">${i+1<deck.length?"Soal berikutnya →":"Selesai →"}</button>`;
+    $("#nx").onclick=()=>{i++;draw();};
+  }
+  draw();
+}
+
+/* ===== GAME 5: URUTKAN ALUR ===== */
 function gUrut(){
   const rounds=ALUR; let r=0, pts=0;
   function round(){
@@ -310,7 +389,7 @@ function gUrut(){
       <p class="muted">Ketuk tahapan sesuai urutan:</p><div class="chips" id="ch">${pool.map((s,i)=>`<button class="chip" data-v="${esc(s)}">${esc(s)}</button>`).join("")}</div><div id="nx"></div>`;
     document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
       if(b.dataset.v===order[pos]){ const s=$("#s"+pos); s.classList.add("f"); s.lastElementChild.textContent=order[pos]; b.disabled=true; pos++; buzz(15);
-        if(pos===order.length){ const add=Math.max(25,62.5-wrong*12); pts+=add; S.sc.urut=Math.min(250,pts); save(); hud(); pop(`+${add}`);
+        if(pos===order.length){ const add=Math.max(10,200/7-wrong*6); pts+=add; S.sc.urut=Math.min(200,Math.round(pts)); save(); hud(); pop(`+${add}`);
           $("#nx").innerHTML=`<div class="expl ok">${wrong===0?"Sempurna! ":""}Urutan benar: ${order.map(esc).join(" → ")}</div><button class="btn" id="nb">${r+1<rounds.length?"Alur berikutnya →":"Selesai →"}</button>`; $("#nb").onclick=()=>{r++;round();}; }
       } else { wrong++; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),400); pop("Belum!","#e5484d"); buzz([40,40,40]); }
     });
@@ -343,7 +422,7 @@ function showEnd(){
   app.innerHTML=`<div class="hero"><div class="big">${tt[0]}</div><h1 style="margin:2px 0">${esc(tt[1])}</h1><p style="margin:0">${esc(S.name)} · ${esc(S.nim)}</p></div>
     <div class="card center"><div class="score">${T}</div><div class="muted">dari 1.000 poin${S.timeout?" · waktu habis":""}</div>${cityImg(pct)}</div>
     <div class="card"><table>
-      <tr><td>🗑️ Pilah Cepat</td><td>${S.sc.pilah}</td></tr><tr><td>✅ Benar atau Salah?</td><td>${S.sc.bs}</td></tr>
+      <tr><td>🗑️ Pilah Cepat</td><td>${S.sc.pilah}</td></tr><tr><td>✅ Benar atau Salah?</td><td>${S.sc.bs}</td></tr><tr><td>🕵️ Tebak Teknologi</td><td>${S.sc.tebak}</td></tr>
       <tr><td>🃏 Kartu Pasangan</td><td>${S.sc.mem}</td></tr><tr><td>🔀 Urutkan Alurnya</td><td>${S.sc.urut}</td></tr>
       <tr><td>Durasi</td><td>${Math.floor(S.dur/60)} mnt ${S.dur%60} dtk</td></tr></table>
       <p class="muted center" style="margin:10px 0 0">Kode sesi: <span class="code">${esc(S.code)}</span></p></div>
@@ -359,7 +438,7 @@ async function send(){
   if(!S||S.sent||sending) return; sending=true;
   const body=new URLSearchParams();
   body.append(F.nama,S.name);body.append(F.nim,S.nim);body.append(F.skor,String(S.total));
-  body.append(F.rinci,`v2 | Pilah ${S.sc.pilah} | BenarSalah ${S.sc.bs} | Pasangan ${S.sc.mem} | Urut ${S.sc.urut}${S.timeout?" | WAKTU HABIS":""}`);
+  body.append(F.rinci,`v3 | Pilah ${S.sc.pilah} | BenarSalah ${S.sc.bs} | Tebak ${S.sc.tebak} | Pasangan ${S.sc.mem} | Urut ${S.sc.urut}${S.timeout?" | WAKTU HABIS":""}`);
   body.append(F.durasi,String(S.dur));body.append(F.kode,S.code);
   try{await fetch(FORM_URL,{method:"POST",mode:"no-cors",body});S.sent=true;save();}catch(e){}
   sending=false; const el=$("#st"); if(el){el.innerHTML=sendStatus();bindRs();}
